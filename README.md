@@ -1,14 +1,14 @@
-# GPT 6.3 Extra 作品展示
+# GPT 6.3 Astra 作品展示
 
-[進入展示頁](https://poirotw66.github.io/gpt-6-3-extra/)
+[進入展示頁](https://www.bloss0m.com/gpt-6.3-astra-sample/)
 
 三個創作實驗。晨星牧場包含初版之後陸續加入的繁育、照護與聯賽功能。
 
 | 作品 | 體驗 | 原始碼 |
 | --- | --- | --- |
-| The Last Light | [30 秒短片](https://poirotw66.github.io/gpt-6-3-extra/the-last-light.mp4) · [分鏡](docs/shots.jpg) | [Python 3D 場景、動畫與音效](src/film) |
-| 群島紀元 | [觀察 100 位居民](https://poirotw66.github.io/gpt-6-3-extra/Islefolk.html) | [單檔 HTML](docs/Islefolk.html) |
-| 晨星牧場 | [培養小馬與參加聯賽](https://poirotw66.github.io/gpt-6-3-extra/StrideLab.html) | [Three.js 遊戲與測試](src/stride) |
+| The Last Light | [30 秒短片](https://www.bloss0m.com/gpt-6.3-astra-sample/the-last-light.mp4) · [分鏡](docs/shots.jpg) | [Python 3D 場景、動畫與音效](src/film) |
+| 群島紀元 | [觀察 100 位居民](https://www.bloss0m.com/gpt-6.3-astra-sample/Islefolk.html) | [單檔 HTML](docs/Islefolk.html) |
+| 晨星牧場 | [培養小馬與參加聯賽](https://www.bloss0m.com/gpt-6.3-astra-sample/StrideLab.html) | [Three.js 遊戲與測試](src/stride) |
 
 ## 執行與更新
 
