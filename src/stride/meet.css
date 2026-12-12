@@ -1,0 +1,37 @@
+/* Self-hosted races share the current ranch theme. */
+#dialog:has(.cupSetup){width:min(580px,96vw);max-height:93dvh}
+.cupSetup .cupCourses{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:14px 0 9px}
+.cupCourses button{display:grid;gap:4px;padding:11px 3px;border:1px solid #829db042;font-size:14px}
+.cupCourses button small{font-size:11px;font-weight:500}
+.cupCourses button[aria-pressed=true]{border-color:var(--green,#89f2c0);background:#83e1bb16;color:var(--green,#89f2c0)}
+.cupBreeze label{display:flex;align-items:center;gap:7px;white-space:nowrap;cursor:pointer;font-size:13px}
+#wind{width:16px;height:16px;margin:4px 0}
+#cupFind{flex:1;min-width:90px;width:50%;padding:8px 10px;margin:0;color:inherit;border:1px solid #829db065;border-radius:8px;background:#0001}
+#cupFind::placeholder{color:var(--mute,#a5b1be)}
+.cupSearch{margin:12px auto 6px}
+.cupSetup .runnerlist{max-height:min(36dvh,360px);margin-top:6px;border-block:1px solid #889dad40;overscroll-behavior:contain}
+.cupSetup .runnerlist h3{font-size:12px;color:var(--mute,#a5b1be);margin:12px 0 6px}
+.cupSetup .entrant button[data-runner] span:last-child{overflow-wrap:anywhere}
+.cupSetup .entrant .courseBest{color:var(--green,#89f2c0)}
+.cupSetup .entrant .courseBest:empty{display:none}
+.cupSetup .entrant .check{display:grid;place-items:center;flex-shrink:0}
+.cupSetup .entrant button[aria-pressed=true] .check{background:var(--green,#89f2c0);color:#14241c}
+.cupSetup #chosen button{max-width:100%;overflow-wrap:anywhere;white-space:normal;font-size:12px}
+.cupSetup #cupfoot{margin-bottom:0}
+.raceTime{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.raceTime b{font-size:14px}
+.raceBar{height:4px;margin-top:6px;background:#829db044;border-radius:8px;overflow:hidden}
+.raceBar i{display:block;height:100%;background:var(--green,#89f2c0)}
+.gold .raceBar i{background:currentColor}
+#standings .order{padding:10px 6px;grid-template-columns:28px minmax(0,1fr) auto;gap:6px;font-size:13px}
+#standings .order small{font-size:11px}
+#standings .order:first-child{padding-top:0}
+.order.gold{border-radius:8px}
+.cupRecord{padding:6px 0}
+.cupRecord b{font-size:13px}
+#raceMsg,.kin span,.cupRecord b{overflow-wrap:anywhere}
+#meetPanel>p:not(#raceMsg){font-size:12px;line-height:1.5;color:var(--mute,#a5b1be)}
+#meetPanel .kin .row{align-items:baseline;justify-content:space-between;gap:2px;flex-wrap:wrap}
+#meetPanel .kin .row span{font-weight:600}
+@media(max-height:680px){.cupSetup .runnerlist{max-height:30dvh}#dialog:has(.cupSetup){padding-block:12px}.cupSetup #cupfoot{margin-top:5px}}
+@media(max-width:530px){.cupSetup .cupCourses button{font-size:13px}.cupSetup .row{gap:5px}.cupSetup #cupfoot{gap:0}.cupSetup #cupfoot button{padding:9px 11px}.cupSetup .entrant button[data-runner]{font-size:13px;padding-inline:3px}.cupSetup .entrant .familyBtn{font-size:12px;padding-inline:6px}.cupSetup .entrant small{font-size:11px}.cupSetup .runnerlist{max-height:31dvh}.racing #modes button{font-size:12px;padding-inline:8px}.cupSetup #count{font-size:11px}}

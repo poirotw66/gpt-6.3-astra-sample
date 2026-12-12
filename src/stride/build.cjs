@@ -1,0 +1,8 @@
+const fs=require('fs'),path=require('path'),es=require('esbuild')
+const dir=__dirname,read=n=>fs.readFileSync(path.join(dir,n),'utf8')
+const code=['imports','engine','meadow','scene','race','stable','nursery','meet','ranch','vault','club','beat','league','ui'].map(n=>read(n+'.js')).join('\n')
+const out=es.buildSync({stdin:{contents:code,resolveDir:dir},write:false,bundle:true,minify:true,legalComments:'inline'})
+const css=['club','ranch','vault','meet','league'].map(n=>read(n+'.css')).join('\n')
+const asset=fs.readFileSync(path.join(dir,'meadow.png')).toString('base64')
+const html=read('start.html').replace('</style>',css.replace('var(--meadow)','url("data:image/png;base64,'+asset+'")')+'\n</style>')
+fs.writeFileSync(process.argv[2]||'StrideLab.html',html+out.outputFiles[0].text.replace(/<\/script/gi,'<\\/script')+'</script></body></html><!--'+read('THREE-LICENSE.txt')+'-->')

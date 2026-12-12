@@ -1,0 +1,50 @@
+#dialog:has(#ranchView){width:min(528px,95vw)}
+#ranchView{--rn-line:#8997ca38;--rn-accent:#a3f1d0;--rn-muted:#b5c1d8;--rn-panel:#161d2f;border:0}
+#ranchView .rn-row,#ranchView .rn-goal{display:flex;justify-content:space-between;align-items:center;gap:10px}
+#ranchView :is(h2,h3,b){font-family:inherit}
+#ranchView h2{font-size:18px}
+#ranchView h3{font-size:14px;margin:0}
+#ranchView small{color:var(--rn-muted);font-size:12px;line-height:1.55;letter-spacing:0}
+#ranchView .rn-bio{display:grid;grid-template-columns:37% minmax(0,1fr);align-items:center;gap:15px;background:linear-gradient(115deg,#283845 34%,#243047 70%,#262942);border:1px solid var(--rn-line);border-radius:13px;overflow:hidden;margin:12px 0}
+#ranchView .rn-bio canvas{width:100%;height:100%;min-height:88px;object-fit:contain;background:#273844}
+#ranchView .rn-bio h3{font-size:17px;line-height:1.3;margin:0 0 4px;overflow-wrap:anywhere}
+#ranchView .rn-bio>div{padding:8px 8px 8px 0}
+#ranchView .rn-scores{color:#ffe29f;font-size:13px;margin-top:6px}
+#ranchView :is(.rn-nav,.rn-care,.rn-plans){display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+#ranchView .rn-nav{padding:4px;background:var(--rn-panel);border-radius:10px;margin:0 0 14px;gap:2px}
+#ranchView button{min-height:35px;padding:7px 9px}
+#ranchView button:focus-visible{outline:2px solid #f7ce72;outline-offset:2px}
+#ranchView :is(.rn-nav,.rn-plans) button{font-size:13px;padding:5px 0}
+#ranchView button[aria-pressed=true]{background:#374761;color:var(--rn-accent);box-shadow:inset 0 0 0 1px #8cf6bf54}
+#ranchView .rn-result{margin:8px 0 14px;padding:8px 10px;border-left:3px solid var(--rn-accent);background:#54c79813;color:var(--rn-accent);font-size:13px;line-height:1.5}
+#ranchView .rn-bond{margin:0 0 16px}
+#ranchView .rn-bond b{font-size:14px;color:#ffaeb6}
+#ranchView .rn-track{background:#ffffff13;overflow:hidden;height:6px;border-radius:9px;margin:7px 0}
+#ranchView .rn-track>div{background:var(--rn-accent);height:100%;border-radius:inherit}
+#ranchView .rn-bond .rn-track>div{background:#ffaeb6}
+#ranchView .rn-care{margin:8px 0}
+#ranchView :is(.rn-gear,.rn-care) button{flex-direction:column;text-align:center;white-space:normal;border:1px solid var(--rn-line);background:#819ac10c;gap:4px;font-size:13px;padding:11px 4px;justify-content:flex-start}
+#ranchView :is(.rn-gear,.rn-care) button:not(:disabled):hover{background:#afbfe720;border-color:#7fdcb9}
+#ranchView :is(.rn-gear,.rn-care) button:disabled{opacity:.67}
+#ranchView .rn-care svg{height:22px;width:22px;margin-bottom:3px;color:#83e3c8}
+#ranchView .rn-care button:nth-child(2) svg{color:#ffbf78}
+#ranchView .rn-care button:nth-child(3) svg{color:#b5aaff}
+#ranchView .rn-care small,#ranchView .rn-gear small{font-weight:400;text-wrap:balance}
+#ranchView p{margin:8px 0 14px;line-height:1.6;font-size:13px}
+#ranchView .rn-plans{margin:6px 0}
+#ranchView .rn-plans button{border:1px solid var(--rn-line)}
+#ranchView .rn-goal{padding:12px 0;border-bottom:1px solid var(--rn-line)}
+#ranchView .rn-goal:first-of-type{margin-top:8px}
+#ranchView .rn-goal small{display:block;margin-top:3px}
+#ranchView .rn-goal span{color:#e9cb92;font-size:12px;white-space:nowrap}
+#ranchView .rn-complete b,#ranchView .rn-complete span{color:var(--rn-accent)}
+#ranchView .rn-gear{display:grid;gap:7px;grid-template-columns:repeat(4,minmax(0,1fr))}
+#ranchView .rn-gear i{width:32px;height:23px;border-radius:5px 5px 10px 10px;box-shadow:inset 0 0 0 3px #0002;border-top:5px solid #10172b;background:var(--swatch);margin-bottom:3px}
+#ranchView .rn-gear button[aria-pressed=true]{border-color:var(--rn-accent)}
+@media(max-width:470px){
+ #ranchView .rn-bio{gap:9px}
+ #ranchView .rn-bio h3{font-size:15px}
+ #ranchView .rn-gear{grid-template-columns:repeat(3,minmax(0,1fr))}
+ #ranchView .rn-care small{line-height:1.4}
+ #ranchView .rn-row{flex-wrap:wrap;gap:4px}
+}

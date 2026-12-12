@@ -1,0 +1,10 @@
+{
+  "name":"stride-lab",
+  "private":true,
+  "scripts":{
+    "build":"node build.cjs",
+    "test":"node smoke.cjs && node camp-test.cjs && node traits-test.cjs && node league-test.cjs"
+  },
+  "dependencies":{"three":"0.170.0"},
+  "devDependencies":{"esbuild":"0.28.2","playwright-core":"1.66.0"}
+}

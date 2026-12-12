@@ -1,0 +1,11 @@
+#places #host{background:transparent;color:#fff}#places #host:hover{background:#ffffff17}#places #league,.lpGold{color:#ffd58e}#places #league{background:#ffcd80;color:#352513}
+.lp h2{margin:0;display:flex;gap:8px;align-items:center}.lpPath,.lpStops,.lpNav,.lpPick{display:flex;gap:5px;margin:12px 0}
+.lpPath span,.lpStops span,.lpNav button{flex:1;text-align:center;background:#233846;color:#abc0ce;font-size:13px;padding:8px 0;border-radius:6px}
+.lp .now{background:#ffcf85;color:#39280c;font-weight:bold}.lp .past{color:var(--green)}.lpNav button[aria-pressed=true]{background:#2c574f;color:#9efbe0}
+.lpHero{padding:17px;background:linear-gradient(105deg,#163643 35%,#195952);border-radius:13px;border:1px solid #44766e;color:#a7f7d6}.lpHero h2{margin:6px 0;color:white;font-size:22px}.lpHero small{color:#e3debc}
+.lpPick{margin-bottom:5px}.lpPick select{background:#314853;flex:1;min-width:0}.lpPick button,.lpCard button{background:#324956;font-size:13px}.lp .primary{background:#92edce;color:#102e2a}
+.lpTable{margin-top:12px}.lpTable>div{display:grid;grid-template-columns:42px 1fr 1.3fr 34px;padding:7px 5px;border-bottom:1px solid #344750;align-items:center;font-size:13px}.lpTable>div>:last-child{text-align:right}
+.lpCard,.lpReward{padding:13px;background:#233949;border-radius:10px;margin:9px 0}.lpCard summary{cursor:pointer}.lpCard .row{padding:6px 0}.lpBar{height:5px;background:#132732;margin:7px 0}.lpBar i{display:block;background:#ffcc7f;height:100%}.lpReward{color:#ffd07e}.lp p{font-size:13px;margin:10px 0}.lpCard button:disabled{opacity:.6}
+@media(max-width:480px){.lpPick{flex-wrap:wrap}.lpPick select{flex-basis:100%}.lpPick button{flex:1}.lpTable>div{grid-template-columns:30px 1fr 1.2fr 26px;font-size:12px}.lpNav button,.lpPath span,.lpStops span{font-size:12px}.lpCard{font-size:12px;padding:8px}.lpHero{padding:12px}.lpHero h2{font-size:19px}}
+.lpTotals,.lpReward b{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.lpTotals{justify-content:space-between;padding-bottom:8px;border-bottom:1px solid #435463;font-size:12px}.lpReward small{display:block;margin-top:5px;color:#d0e6e3}.lpReward{padding:11px 13px;background:linear-gradient(115deg,#244e4c,#233845)}
+@media(min-width:761px) and (max-width:1010px){#logo,#places button svg{display:none}#places button{padding:7px}header strong{font-size:17px}header nav button{padding:5px}}

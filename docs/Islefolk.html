@@ -1,0 +1,350 @@
+<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>群島紀元 · Islefolk</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#102732;color:#f6f4e6;font:14px "Microsoft JhengHei",sans-serif;overflow:hidden;font-variant-numeric:tabular-nums}canvas{display:block;touch-action:none;cursor:grab;width:100vw;height:100dvh}button{font:inherit;color:inherit;background:none;border:none;cursor:pointer;padding:8px 11px;border-radius:7px;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:6px}button:hover{background:#ffffff19}button.active{background:#ffda83;color:#182f36;font-weight:bold}svg{width:19px;height:19px;vertical-align:middle;flex:none}header,.bar,aside,#toast,#menu{position:fixed;background:#142935f7;box-shadow:0 4px 15px #10283238;border:1px solid #ffffff26;border-radius:13px}header,.bar,nav,.row{display:flex;align-items:center;gap:6px}header{top:0;left:0;width:100%;height:68px;border-radius:0;padding:0 22px;border:0;gap:16px}strong{font-size:20px;letter-spacing:2px}small{font-size:12px;color:#adc6cc}b{color:#ffda83}#stamp{width:40px;height:40px;image-rendering:pixelated}#date{margin:auto;display:flex;align-items:center;gap:11px;font-weight:bold}.bar{padding:6px;left:20px}#stats{top:87px;gap:0;padding:8px 4px}#stats span{display:flex;align-items:center;gap:7px;padding:3px 15px;border-right:1px solid #ffffff21;font-weight:bold;font-size:16px}#stats span:last-child{border:0}#stats img{width:24px;image-rendering:pixelated}#zoom{bottom:24px}#tools{left:50%;transform:translateX(-50%);bottom:24px;gap:4px;padding:7px}#tools button{height:40px}aside{right:20px;top:87px;width:306px;max-height:calc(100dvh - 185px);overflow:auto;scrollbar-width:thin;scrollbar-color:#516870 transparent}#tabs{padding:9px;border-bottom:1px solid #ffffff20;position:sticky;top:0;background:#182f3c;z-index:1}#tabs button{flex:1;padding:8px 5px}#tabs .active{color:#ffda83;background:#ffffff10}#info{padding:0 17px 14px}.row{justify-content:space-between;margin:13px 0}h3{font-size:16px;margin:16px 0 9px}p{line-height:1.7;margin:8px 0;color:#cddce0;font-size:13px}.event{padding:12px 0;border-top:1px solid #ffffff17;display:flex;gap:12px;line-height:1.65;font-size:13px}.event svg{color:#8fd9bd;margin-top:4px}.event small{display:block;margin-bottom:2px}.line{background:#ffffff1c;height:6px;border-radius:4px;overflow:hidden;margin-top:8px}.line div{height:100%;background:#80d9ad}#toast{left:50%;bottom:96px;transform:translateX(-50%);padding:10px 14px;max-width:90vw;pointer-events:none}#menu{top:65px;right:18px;padding:8px;z-index:5}#menu button{display:flex;width:100%;justify-content:start}#list button{width:100%;justify-content:space-between}#info button{background:#ffffff0e}#info button:hover{background:#ffffff24}#info .active{background:#ffda83}input{width:100%;background:#091f29;border:1px solid #50656d;border-radius:6px;padding:9px;color:white}#panelbtn{color:#ffda83}#brand{line-height:1.25}#brand small{display:block;font:10px Georgia;letter-spacing:3.8px;color:#e1c397;margin-top:3px}#speeds{background:#091e29;padding:4px;border-radius:9px}#speeds button{min-width:40px;font-weight:bold}#tools svg{color:#9ed6c4}.active svg{color:inherit!important}[hidden]{display:none!important}
+@media(max-width:950px){header{gap:6px;padding:0 10px}header button,#speeds button{min-width:0;padding:8px}#zoom{bottom:96px;flex-direction:column;left:10px}aside{top:136px;max-height:calc(100dvh - 220px);right:10px}#stats{top:78px;left:10px}#tools{bottom:12px}#date{font-size:12px}#brand small{display:none}}
+@media(max-width:710px){#brand,#date svg,#stats small,#stamp{display:none}header{height:53px;gap:2px;padding:0 4px}#speeds{gap:0}#speeds button{padding:7px 5px;font-size:12px}#date{gap:3px}#stats{top:62px}#stats span{padding:2px 8px;font-size:13px}#tools button{flex-direction:column;font-size:11px;padding:0 8px;height:46px}aside{top:118px;width:min(306px,95vw);max-height:calc(100dvh - 210px)}#zoom{bottom:90px}#toast{font-size:12px;width:max-content}#menu{top:54px}}
+@media(max-width:950px){aside.tracking{max-height:33dvh;right:10px;left:10px;width:auto}aside.tracking #tabs{position:static}aside.tracking .row{margin:6px 0}aside.tracking h3{margin:6px 0}}
+</style>
+<canvas id="world"></canvas>
+<header><img id="stamp"><div id="brand"><strong>群島紀元</strong><small>ISLEFOLK</small></div><div id="date"></div><nav id="speeds"></nav><button id="panelbtn" title="觀察面板" onclick="togglePanel()"></button><button id="more" title="世界選單" onclick="$('menu').hidden=!$('menu').hidden"></button></header>
+<div class="bar" id="stats"></div><div id="zoom" class="bar"><button onclick="scaleBy(1.35)" title="拉近">＋</button><button id="home" onclick="resetView()" title="全島視角"></button><button onclick="scaleBy(.74)" title="拉遠">－</button></div>
+<nav id="tools" class="bar"></nav><aside id="side"><nav id="tabs"></nav><div id="info"></div></aside>
+<div id="menu" hidden><button onclick="save()">儲存進度</button><button onclick="loadGame()">讀取進度</button><button onclick="restart(false)">同種子重新開始</button><button onclick="restart(true)">生成新世界</button><button onclick="tab(3)">玩法與規則</button></div><div id="toast" hidden></div>
+<script>
+const $=id=>document.getElementById(id),cv=$('world'),ctx=cv.getContext('2d'),PI=Math.PI,clamp=(x,a,b)=>Math.min(b,Math.max(a,x)),dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y),sum=(a,k)=>a.reduce((n,v)=>n+v[k],0)
+const paths={
+ book:'M12 6Q7 2 2 5V20Q7 17 12 20Q17 17 22 20V5Q17 2 12 6V20',
+ person:'M8 8a4 4 0 1 0 8 0a4 4 0 1 0-8 0M4 21v-2a8 6 0 0 1 16 0v2',
+ tree:'M12 2 5 12H8L3 18H21L16 12H19ZM12 18V22',
+ hut:'M2 12 12 3 22 12M5 10V21H19V10M10 21V14H14V21',
+ eye:'M2 12Q12 -3 22 12Q12 27 2 12M9 12a3 3 0 1 0 6 0a3 3 0 1 0-6 0',
+ sun:'M7 12a5 5 0 1 0 10 0a5 5 0 1 0-10 0M12 1V4M12 20V23M1 12H4M20 12H23M4 4 6 6M18 18 20 20M4 20 6 18M18 6 20 4',
+ rain:'M5 15A4 4 0 0 1 6 7A6 6 0 0 1 18 9A3 3 0 0 1 19 15M9 13 6 20M15 13 12 20M19 18 18 21',
+ food:'M12 20C3 23 -2 4 12 8C26 4 21 23 12 20M12 8Q11 2 17 2Q17 7 12 8',
+ bolt:'M14 2 4 14H11L10 22 20 9H13Z',menu:'M4 6H20M4 12H20M4 18H20',focus:'M4 9V4H9M15 4H20V9M4 15V20H9M15 20H20V15M10 12H14',
+ trade:'M3 8H20L16 4M21 16H4L8 20',pause:'M8 5V19M16 5V19',play:'M6 4 19 12 6 20Z',panel:'M3 4H21V20H3ZM14 4V20',chart:'M5 20V14M12 20V5M19 20V10'}
+const icon=k=>'<svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"><path d="'+paths[k]+'"/></svg>'
+let w,seed=63127,rate=1,previous=1,tool=0,page=0,selected=-1,follow=false,zoom=1,cx=240,cy=146,land=[],ground,spots=[],query='',tickDebt=0
+function rnd(){w.r=(Math.imul(w.r,1664525)+1013904223)>>>0;return w.r/4294967296}
+const pick=a=>a[Math.floor(rnd()*a.length)],day=()=>1+Math.floor(w.t/64),season=()=>Math.floor((day()-1)/12)%4
+function height(x,y){
+ let a=(x-240)/201,b=(y-149)/112
+ return 1-Math.hypot(a,b)+.079*Math.sin(x*.046+y*.033)+.049*Math.sin(y*.119-x*.023)+.022*Math.cos(x*.223+y*.09)+.019*Math.cos(y*.297-x*.173)+.015*Math.sin(x*.54+y*.28)-.22*Math.exp(-((x-282)**2+(y-219)**2)/1180)-.18*Math.exp(-((x-200)**2+(y-60)**2)/790)
+}
+function point(base=null,rad=0){
+ for(let n=0;n<400;n++){let x=base?base.x+(rnd()*2-1)*rad:rnd()*440+20,y=base?base.y+(rnd()*2-1)*rad:rnd()*260+20
+ if(height(x,y)>.106&&(!base||dist({x,y},base)<rad))return {x,y}}
+ return {x:base?.x??240,y:base?.y??150}
+}
+function log(msg,k='book',where=null){w.log.unshift({d:day(),msg,k,x:where?.x,y:where?.y});w.log.length=Math.min(w.log.length,120)}
+function remember(a,msg){a.mem.unshift('第 '+day()+' 日 · '+msg);a.mem.length=Math.min(7,a.mem.length)}
+const names=['晨灣','松丘','金穗'],roles=['採集者','伐木工','石匠','農夫','行商'],traits=['熱心','謹慎','勤奮','好奇','獨立'],jobs=['覓食','伐木','採石','耕種','回村','休息','拜訪','探路'],types=['木屋','農田','市集','學舍','風車'],cost=[[6,1],[4,2],[12,5],[18,8],[22,12]]
+function init(){
+ w={r:seed,t:0,people:[],nodes:[],towns:[],built:[],log:[],trades:0,weather:0,rain:0,era:0,paths:{},history:[]}
+ for(let [i,x,y] of [[0,126,138],[1,251,101],[2,324,185]])w.towns.push({x:x+rnd()*18-9,y:y+rnd()*16-8,id:i,food:0,wood:0,rock:0,count:[0,0,0,0,0],study:0,lastBuild:-36,priority:0})
+ for(let i=0;i<395;i++){
+ let k=i<215?1:i<336?0:2,p=point()
+ if(i%4===0)p=point(w.towns[i%3],57)
+ w.nodes.push({...p,k,n:k===1?9:k===0?7:16,max:k===1?9:k===0?7:16,v:rnd()})}
+ for(let i=0;i<100;i++){
+ let town=w.towns[i%3],p=point(town,43)
+ let a={...p,id:i,name:'林葉夏蘇江許周何陳梁'[i%10]+'知澄沐以青若安映望子'[Math.floor(i/10)]+'禾川月桐嵐辰羽棠星舟'[(i*7+Math.floor(i/10))%10],town:i%3,role:i%3===0?pick([0,0,1,2,3,4]):Math.floor(rnd()*5),trait:Math.floor(rnd()*5),energy:65+rnd()*35,full:62+rnd()*36,hp:100,job:7,target:null,work:0,food:0,wood:0,rock:0,bonds:{},mem:[],skill:0,visits:0}
+ remember(a,'在'+names[a.town]+'附近登陸');w.people.push(a)}
+ log('100 位拓荒者登上荒島，分成三支隊伍尋找落腳處。','person')
+ resetView();page=0;selected=-1;tickDebt=0
+}
+function choose(a){
+ let v=w.towns[a.town],j=a.role
+ if(a.food+a.wood+a.rock>0||a.full<48&&v.food>0)j=4
+ else if(a.energy<(a.trait===1?39:a.trait===4?19:27))j=5
+ else if(a.full<48||v.food<12&&rnd()<.54)j=0
+ else if(v.count[2]&&rnd()<(a.role===4?.52:.022)&&(v.food>7||v.wood>10))j=6
+ else if(j===4||rnd()<.21)j=v.wood<14?1:v.rock<9?2:v.food<36?0:rnd()<.5?1:2
+ if(j===3&&!v.count[1])j=0
+ if(j===0&&v.count[1]&&rnd()<.47)j=3
+ if(j===3&&w.weather>w.t&&rnd()<.38)j=0
+ let target
+ if(j<=2){
+ let best=1e6
+ for(let n of w.nodes)if(n.k===j&&n.n>0){
+ let d=dist(n,a)+dist(n,v)*.32+rnd()*(a.trait===3?42:10)
+ if(a.known&&a.known.x===n.x)d-=13
+ if(d<best){best=d;target=n}}
+ if(!target){if(j===0&&v.count[1]){j=3;target=pick(w.built.filter(b=>b.town===a.town&&b.k===1))}else{j=7;target=point(v,55)}}
+ }else if(j===3)target=pick(w.built.filter(b=>b.town===a.town&&b.k===1))
+ else if(j===6)target=w.towns[(v.id+1+Math.floor(rnd()*2))%3]
+ else target=v
+ a.job=j;a.target={x:target.x,y:target.y,index:j<3?w.nodes.indexOf(target):target.id};a.work=0
+}
+function build(v,a){
+ let c=v.count,n=w.people.filter(b=>b.hp>0&&b.town===v.id).length
+ if(w.t-v.lastBuild<66)return
+ let folk=w.people.filter(b=>b.town===v.id&&b.hp),workers=r=>folk.filter(a=>a.role===r).length
+ let hungry=folk.filter(a=>a.full<47).length
+ let weights=[
+  c[0]<Math.ceil(n/5)?(n-5*c[0])*.49+workers(1):0,
+  c[1]<2+Math.floor(workers(3)/3)+(v.food<12?2:0)?(16+workers(3)+hungry*2)/(1+c[1]):0,
+  c[1]&&!c[2]?workers(4)+10:0,
+  c[2]&&!c[3]&&c[0]>=3?11+workers(2):0,
+  c[3]&&!c[4]&&v.study>=10?14:0]
+ let k=!c[0]?0:weights.indexOf(Math.max(...weights))
+ if(weights[k]===0||v.wood<cost[k][0]||v.rock<cost[k][1])return
+ v.lastBuild=w.t
+ let p
+ for(let i=0;i<120;i++){
+ p=point(v,20+i*.26)
+ if(dist(p,v)>9&&w.built.every(b=>dist(b,p)>14))break
+ if(i===119)return}
+ v.wood-=cost[k][0];v.rock-=cost[k][1];c[k]++;w.built.push({...p,k,town:v.id})
+ for(let n of w.nodes)if(dist(n,p)<7){n.n=0;n.block=true}
+ remember(a,'協助建成'+types[k])
+ if(c[k]===1||k===0&&c[k]===7)log(names[v.id]+'建成'+(c[k]===1?'第一座':'第七座')+types[k]+'。',k===1?'food':'hut',p)
+}
+function bond(a,b){
+ if(!b)return
+ for(let [x,y] of [[a,b],[b,a]]){let n=x.bonds[y.id]=(x.bonds[y.id]||0)+1;if(n===3)remember(x,'和'+y.name+'成為朋友')}
+}
+function arrive(a){
+ let v=w.towns[a.town],j=a.job
+ if(j<3){
+ let n=w.nodes[a.target.index]
+ if(n.n>0){a.known={x:n.x,y:n.y};let qty=Math.min(n.n,1+(a.role===j?1:0)+(a.skill>36?1:0));n.n-=qty;a[['food','wood','rock'][j]]+=qty*(j===0?2:1);a.skill++
+ if(!j&&a.full<50){a.food--;a.full=Math.min(100,a.full+47)}}
+ else if(rnd()<.15)remember(a,'資源已被採完，改找別處')
+ }else if(j===3){a.food=w.weather>w.t?(rnd()<.16?1:0):(2+v.count[4]+(a.role===3?1:0));a.skill++}
+ else if(j===4||j===5){
+ for(let k of ['food','wood','rock']){v[k]+=a[k];a[k]=0}
+ if(a.full<76&&v.food){v.food--;a.full=Math.min(100,a.full+48)}
+ if(j===5)a.energy=Math.min(100,a.energy+45+v.count[0]*5)
+ if(v.count[3])v.study+=.12
+ build(v,a)
+ let around=w.people.filter(b=>b!==a&&b.hp>0&&dist(a,b)<7),b=pick(around.filter(b=>a.bonds[b.id]>=3))||pick(around)
+ bond(a,b)
+ if(b&&b.full<43&&a.trait===0&&v.food){v.food--;b.full+=44;remember(a,'給'+b.name+'一份食物')}
+ }else if(j===6){
+ let z=w.towns[a.target.index],keys=['food','wood','rock'].sort((l,r)=>(v[r]-z[r])-(v[l]-z[l])),out=keys[0],back=keys[2]
+ if(v[out]>2&&z[back]>2&&v[out]>z[out]&&z[back]>v[back]){
+ v[out]-=2;z[out]+=2;z[back]-=2;v[back]+=2;w.trades++;a.visits++
+ let label={food:'糧食',wood:'木材',rock:'石材'},msg='在'+names[z.id]+'用'+label[out]+'換回'+label[back]
+ remember(a,msg);if(w.trades===1||w.trades%30===0)log(a.name+msg+'。','trade',z)
+ bond(a,pick(w.people.filter(b=>b.hp>0&&b.town===z.id)))}
+ }
+ a.target=null
+}
+function step(){
+ w.t++
+ if(w.t%24===0)for(let n of w.nodes)if(!n.block&&n.n<n.max&&rnd()<(n.k===0?(w.weather>w.t?0:season()===3?.14:.42):n.k===1?.115:.044))n.n++
+ for(let a of w.people){
+ if(a.hp<=0)continue
+ a.full=Math.max(0,a.full-.28*(season()===3?1.23:1));a.energy=Math.max(0,a.energy-.156)
+ a.hp=clamp(a.hp+(a.full<1?-.32:a.full>45?.095:0),0,100)
+ if(!a.hp){log(a.name+'因長期缺糧離世。','person',a);continue}
+ if(!a.target)choose(a)
+ let d=dist(a,a.target)
+ if(d>1){
+ let r=Math.min(1,(a.energy<5?.62:1.05)*(a.trait===2?1.16:1)/d)
+ a.left=a.target.x<a.x;a.x+=(a.target.x-a.x)*r;a.y+=(a.target.y-a.y)*r
+ if(w.t%3===0){let k=Math.round(a.x/3)+Math.round(a.y/3)*160;w.paths[k]=Math.min(50,(w.paths[k]||0)+1)}
+ }else if(++a.work>=(a.job===5?22:a.job===4?4:a.job===3?28:a.trait===2?8:12))arrive(a)
+ }
+ let e=w.towns.some(v=>v.count[4])?4:w.trades?3:w.towns.some(v=>v.count[1])?2:w.built.length?1:0
+ if(e>w.era){w.era=e;log('文明邁入「'+eras[e]+'」。','chart')}
+ if(w.t%64===0){
+ for(let v of w.towns){
+ v.food=Math.max(0,Math.floor(v.food*(v.count[4]?.89:.82))-Math.ceil(w.people.filter(a=>a.town===v.id&&a.hp).length*.38))
+ v.wood=Math.max(0,v.wood-Math.ceil(v.count[0]*.48))
+ v.rock=Math.max(0,v.rock-v.count[1])
+ if(v.food===0&&v.priority===0&&day()>3){v.priority=1;log(names[v.id]+'的糧倉見底，居民優先尋找食物。','food',v)}
+ if(v.food>18&&v.priority){log(names[v.id]+'的糧食供應回穩。','food',v);v.priority=0}
+ }
+ w.history.push([sum(w.towns,'food'),w.built.length,w.trades]);if(w.history.length>90)w.history.shift()
+ if(w.t===w.weather)log('旱季結束，野果恢復生長。','rain')}
+}
+const eras=['拓荒時代','定居時代','農耕時代','商貿時代','工藝時代']
+let g=ctx
+function rect(x,y,b,h,c){g.fillStyle=c;g.fillRect(Math.round(x),Math.round(y),b,h)}
+function disk(x,y,r,c){for(let j=-r;j<=r;j++){let b=Math.round(Math.sqrt(r*r-j*j));rect(x-b,y+j,2*b+1,1,c)}}
+const pal={'#':'#253c38',a:'#355c42',b:'#508443',c:'#83ae43',d:'#bfd258',e:'#ffec98',f:'#985335',g:'#6c3931',h:'#d78643',i:'#ffbb61',j:'#edf3dd',k:'#899da0',l:'#596778',m:'#ff7152',n:'#ffc88f',o:'#457b98',p:'#65bec6',q:'#d94735',r:'#f6dfaa'}
+const art={
+ tree:['     aa','    acca','   adccba','  addccaba',' adcccccba','  abcccbaa',' adccbccba','addcccbbbba','abccbbbbbaa',' aabbaaaaa','    gf','    gf'],
+ bush:['  ccbb',' cdmcdbc','bcmcbcmb',' abbabba'],
+ rock:['    jjk','  jkkkkl',' jkkklll','kklkllal','lllllaa'],
+ house:['      g   kk','     gmg  ll','    gimhg ll','   giimhhgg','  gimmhmhhhg',' gimhmmhhhhhg','gggggggggggggg','  rrrrnnnrrr','  roorggvoor','  rppgfgvppr','  nnn ggnnnn','  gggggggggg'],
+ school:['     eg','    eggg','   goooog','  gppoooog',' gppoooooog','gppoooooooog','gggggggggggg',' rjrjrjrjrj',' ronoggonor',' rjrrggjrjr',' gggggggggg'],
+ market:[' g        g',' imjimjimji','imjjmmjjmmji','qmjjqmjjqmjj',' g        g',' g m ec ddg',' hhhhhhhhhh',' fggggggggf'],
+ person:['  ###',' #####',' #nnn#',' #n#n','  xxx',' nxzx n','  g g'],
+ grain:['     e','  i ei','  eie','  iei','  ie ',' cid','  i',' i'],
+ wood:['   gfff','  ghhfg',' ghhffg','ghhffg','giiig','giehg',' ggg'],
+ logo:['      d','     dc','   d dc','  dcccb   e','  cbba   ee','    a  dcc','    a dcb','    abc','    a','  iiiii',' iiiiiii','ppppppppppp',' ooooooooo']
+}
+function sprite(k,x,y,colors={}){
+ let rows=art[k];x=Math.round(x-rows[0].length/2);y=Math.round(y-rows.length)
+ rows.forEach((r,j)=>{for(let i=0;i<r.length;i++){let c=colors[r[i]]||pal[r[i]];if(c)rect(x+i,y+j,1,1,c)}})}
+function badge(k){let c=document.createElement('canvas');c.width=c.height=16;g=c.getContext('2d');sprite(k,8,k==='logo'?15:12,{x:'#faaf4b',z:'#db7442'});g=ctx;return c.toDataURL()}
+const icons=['person','grain','wood','rock','house'].map(badge)
+$('stamp').src=badge('logo')
+function terrain(){
+ ground=document.createElement('canvas');ground.width=960;ground.height=600;g=ground.getContext('2d')
+ let s=seed,random=()=>((s=Math.imul(1664525,s)+1013904223>>>0)/4294967296)
+ for(let j=0;j<600;j++)for(let i=0;i<960;i++){
+ let x=i-240,y=j-150,h=height(x,y),m=Math.sin(x*.045)*Math.sin(y*.088)+.5*Math.cos(x*.082+y*.06)+random()*.26
+ let c=h<-.22?'#247f9c':h<-.132?'#2898ab':h<-.067?'#36b2bc':h<-.025?'#59c9c5':h<-.009?'#a2e4cf':h<0?'#e9f8d4':h<.018?'#d5995e':h<.06?'#f5d995':h<.081?'#c0ca69':m<-.48?'#77b55f':m<.38?'#92c665':m<1?'#a4ce67':'#b4d46c'
+ if(h>.08&&random()<.065)c=random()<.54?'#77b65f':'#c6db70'
+ rect(i,j,1,1,c)
+ }
+ for(let i=0;i<5700;i++){
+ let x=random()*960,y=random()*600,h=height(x-240,y-150)
+ if(h<-.02)rect(x,y,2+Math.floor(random()*6),1,random()<.7?'#b7fff12a':'#125f851f')
+ if(h>.09){rect(x,y,2,1,'#598e4b77');rect(x+1,y-1,1,1,random()<.18?'#fff4af':'#628d4877')}
+ }
+ g=ctx
+}
+const cloth=['#f9dc80','#79d3ef','#fb8876','#f8f2d2','#c4a0ea']
+function thing(b){
+ let x=Math.round(b.x),y=Math.round(b.y)
+ rect(x-6,y-1,14,3,'#30543452')
+ if(b.k===1){
+ rect(x-7,y-6,15,10,'#985d38')
+ for(let i=0;i<4;i++){rect(x-6,y-5+i*2,13,1,'#d49b49');for(let j=0;j<5;j++)rect(x-6+j*3,y-6+i*2,2,1,w.weather>w.t?'#b57941':'#ffde69')}
+ }else{
+ sprite(['house','','market','school','school'][b.k],x,y)
+ if(b.k===4){for(let i=0;i<4;i++)for(let j=1;j<10;j++){let r=w.t*.046+i*PI/2;rect(x+j*Math.cos(r),y-10+j*Math.sin(r),2,2,j>3?'#fff2cc':'#694536')}}
+ }
+}
+let scale=1,ox=0,oy=0,frame=0,paused=false
+function view(){
+ let margin=innerWidth>950&&!$('side').hidden?312:0
+ scale=Math.min((innerWidth-margin)/459,(innerHeight-135)/264)*zoom
+ if(follow&&selected>=0){let a=w.people[selected];cx=a.x;cy=a.y}
+ ox=Math.round((innerWidth-margin)/2-cx*scale);oy=Math.round((innerWidth<951&&follow&&!$('side').hidden?innerHeight*.68:innerHeight/2+21)-cy*scale)
+}
+function draw(){
+ if(cv.width!==innerWidth||cv.height!==innerHeight){cv.width=innerWidth;cv.height=innerHeight}
+ view();g=ctx;g.imageSmoothingEnabled=false;g.setTransform(scale,0,0,scale,ox,oy)
+ rect(-2000,-2000,4000,4000,'#247f9c');g.drawImage(ground,-240,-150)
+ for(let i=0;i<165;i++){let x=i*161%567-42,y=i*37%361-29;if(height(x,y)<-.035)rect(x+Math.sin(i+w.t*.023)*4,y,3+i%5,1,'#adf2e16e')}
+ if(season()===3||w.weather>w.t){g.fillStyle=w.weather>w.t?'#e680242e':'#c6e9ff4b';g.fillRect(-500,-500,1500,1500)}
+ for(let key in w.paths){let n=w.paths[key];if(n>3)rect(key%160*3-1,Math.floor(key/160)*3-1,3,3,n>15?'#dbb676':n>7?'#cec271':'#bec76b')}
+ let all=[]
+ for(let n of w.nodes)if(n.n>0)all.push(n)
+ for(let b of w.built)all.push(b)
+ all.sort((a,b)=>a.y-b.y)
+ for(let n of all){
+ if(n.v===undefined){thing(n);continue}
+ let x=n.x,y=n.y
+ rect(x-3,y-1,8,2,'#214d4345')
+ if(n.k===1){sprite('tree',x-2,y,n.v<.35?{b:'#377d53',c:'#549b50',d:'#90c656'}:n.v>.72?{d:'#f4d368',c:'#b7b84a'}:{})}
+ else sprite(n.k?'rock':'bush',x,y)}
+ for(let v of w.towns){rect(v.x,v.y-12,1,13,'#643d2a');rect(v.x+1,v.y-12,7,4,['#ffc34e','#4c96d1','#e46c54'][v.id])}
+ for(let a of w.people){
+ if(!a.hp)continue
+ let x=Math.round(a.x),y=Math.round(a.y)
+ rect(x-2,y,6,1,'#28413777')
+ if(selected===a.id){rect(x-4,y,9,1,'#fff79c');rect(x-2,y-12,5,1,'#ffef70');rect(x-1,y-11,3,1,'#ffef70');rect(x,y-10,1,1,'#ffef70')}
+ if(a.left){g.save();g.translate(x,0);g.scale(-1,1);x=0}
+ sprite('person',x,y-(!a.work&&((w.t+a.id)%6<3)?1:0),{x:cloth[a.role],z:['#a87544','#356c92','#a0444b','#a79279','#8a62a0'][a.role],n:['#ffcea0','#d69265','#a76346'][a.id%3],'#':['#372c29','#513829','#353840','#673831'][a.id%4]})
+ if(a.left)g.restore()
+ if(a.full<25)rect(a.x,a.y-10,1,3,'#e6322e')
+ }
+ if(w.rain>w.t)for(let i=0;i<580;i++)rect((i*117- w.t+50000)%506,(i*43+w.t*3)%310,1,3,'#edffff91')
+ g.setTransform(1,0,0,1,0,0)
+ if(zoom<2.1)for(let v of w.towns){
+ let x=ox+v.x*scale,y=oy+(v.y-26)*scale
+ g.fillStyle='#173443dd';g.beginPath();g.roundRect(x-41,y-12,82,24,7);g.fill()
+ g.fillStyle='#fff6db';g.font='bold 12px Microsoft JhengHei';g.textAlign='center';g.fillText(names[v.id]+' · '+w.people.filter(a=>a.hp&&a.town===v.id).length,x,y+4)}
+}
+let timer,drag=null
+function toast(s){$('toast').textContent=s;$('toast').hidden=false;clearTimeout(timer);timer=setTimeout(()=>$('toast').hidden=true,3300)}
+function resetView(){cx=240;cy=146;zoom=1;follow=false}
+function scaleBy(r){zoom=clamp(zoom*r,.78,6)}
+function tab(n){page=n;$('menu').hidden=true;$('side').hidden=false;follow=false;refresh(true)}
+function togglePanel(){$('side').hidden=!$('side').hidden;refresh(true)}
+function speed(n){if(n)previous=n;rate=n;tickDebt=0;refresh(true)}
+function watch(i){selected=i;tab(1);follow=true;zoom=innerWidth<600?4.5:2.65;tool=0;refresh(true)}
+function locate(x,y){follow=false;cx=x;cy=y;zoom=1.85;if(innerWidth<951)$('side').hidden=true}
+function save(){try{localStorage.setItem('islefolk-v1',JSON.stringify({seed,w}));toast('已儲存在這個瀏覽器')}catch{toast('瀏覽器不允許本機儲存')}$('menu').hidden=true}
+function loadGame(){
+ $('menu').hidden=true
+ try{let d=JSON.parse(localStorage.getItem('islefolk-v1'));if(!d)return toast('還沒有存檔')
+ if(!confirm('以存檔取代目前世界？'))return
+ w=d.w;seed=d.seed;tool=0;terrain();resetView();selected=-1;tab(0);speed(0);toast('進度已讀取，按播放繼續')}catch{toast('無法讀取存檔')}
+}
+function restart(change){$('menu').hidden=true;if(!confirm('未儲存的變化會消失，繼續嗎？'))return
+ if(change)seed=Math.floor(Math.random()*10000000)
+ init();terrain();tool=0;query='';speed(1)}
+function useTool(i){
+ tool=i
+ if(i===3){w.weather=0;w.rain=w.t+128
+ for(let n of w.nodes)if(n.k===0&&!n.block)n.n=n.max
+ log('降下甘霖，島上野果重新結實。','rain');tool=0;toast('降雨已補充野果，並解除乾旱')}
+ if(i===4){w.weather=(day()+9)*64;w.rain=0;for(let n of w.nodes)if(n.k===0)n.n=0
+ log('旱災降臨，野果枯萎，農作減產。','sun');tool=0;toast('乾旱持續約十天，可用降雨解除')}
+ if((i===1||i===2)&&innerWidth<951)$('side').hidden=true;if(i===1||i===2)toast('點選島上草地，'+(i===1?'種下樹林':'增加野果'))
+ refresh(true)}
+function inspect(x,y){
+ if(tool===1||tool===2){
+ if(height(x,y)<.1)return toast('請選擇島內的草地')
+ for(let i=0;i<9;i++){let p=point({x,y},14);if(w.built.some(b=>dist(b,p)<7))continue
+ w.nodes.push({...p,k:tool===1?1:0,n:10,max:10,v:rnd()})}
+ log(tool===1?'新樹林在島上生根。':'灌木叢結出新鮮野果。',tool===1?'tree':'food',{x,y});tool=0;refresh(true);return}
+ let p={x,y:y+3},near=w.people.filter(a=>a.hp>0).sort((a,b)=>dist(a,p)-dist(b,p))[0]
+ if(near&&dist(near,p)<Math.max(5,12/scale))watch(near.id)
+ else {let v=w.towns.find(v=>dist(v,{x,y:y+26})<19||dist(v,p)<24)
+ if(v)tab(2);else{follow=false;selected=-1;refresh(true)}}}
+cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY,cx,cy];$('menu').hidden=true}
+cv.onpointermove=e=>{if(!drag)return
+ if(Math.hypot(e.clientX-drag[0],e.clientY-drag[1])>4){follow=false;drag[4]=true;cx=clamp(drag[2]-(e.clientX-drag[0])/scale,0,480);cy=clamp(drag[3]-(e.clientY-drag[1])/scale,0,300)}}
+cv.onpointerup=e=>{if(drag&&!drag[4])inspect((e.clientX-ox)/scale,(e.clientY-oy)/scale);drag=null}
+cv.onpointercancel=()=>drag=null
+cv.onwheel=e=>{e.preventDefault();let x=(e.clientX-ox)/scale,y=(e.clientY-oy)/scale,old=zoom;scaleBy(Math.exp(-e.deltaY*.001));if(!follow){cx=clamp(x+(cx-x)*old/zoom,0,480);cy=clamp(y+(cy-y)*old/zoom,0,300)}}
+window.onkeydown=e=>{if(e.target.tagName==='INPUT')return;if(e.code==='Space'){e.preventDefault();speed(rate?0:previous)}if(e.key==='Escape'){resetView();tool=0;selected=-1;tab(0)}}
+function metric(k,n){return '<div class="row">'+k+'<b>'+n+'</b></div>'}
+function meter(k,n){return '<div style="margin:12px 0">'+k+'<span style="float:right">'+Math.round(n)+'</span><div class="line"><div style="width:'+n+'%;background:'+(n<30?'#ff976b':'#88d8b3')+'"></div></div></div>'}
+function roster(){
+ $('list').innerHTML=w.people.filter(a=>(a.name+roles[a.role]+names[a.town]+traits[a.trait]).includes(query)).map(a=>'<button onclick="watch('+a.id+')">'+a.name+' <small>'+names[a.town]+' · '+roles[a.role]+'</small><b>'+(a.hp?jobs[a.job]:'離世')+'</b></button>').join('')||'<p>找不到符合的居民</p>'}
+function refresh(force=false){
+ let pop=w.people.filter(a=>a.hp>0),d=day()
+ $('date').innerHTML=icon(w.rain>w.t?'rain':'sun')+'第 '+d+' 日　'+(w.weather>w.t?'乾旱':w.rain>w.t?'降雨':['春季','夏季','秋季','冬季'][season()])
+ $('stats').innerHTML=[pop.length,sum(w.towns,'food'),sum(w.towns,'wood'),sum(w.towns,'rock'),w.built.length].map((n,i)=>'<span><img src="'+icons[i]+'"><small>'+['居民','糧食','木材','石材','建築'][i]+'</small>'+n+'</span>').join('')
+ if(force){
+ $('side').classList.toggle('tracking',page===1&&selected>=0)
+ $('speeds').innerHTML=[0,1,5,20,100].map(n=>'<button title="'+(n?n+' 倍速':rate?'暫停':'繼續')+'" class="'+(rate===n?'active':'')+'" onclick="speed('+(!n&&!rate?previous:n)+')">'+(n?n+'×':icon(rate?'pause':'play'))+'</button>').join('')
+ $('tools').innerHTML=['觀察','植樹','野果','降雨','乾旱'].map((s,i)=>'<button class="'+(i===tool?'active':'')+'" onclick="useTool('+i+')">'+icon(['eye','tree','food','rain','sun'][i])+s+'</button>').join('')
+ $('tabs').innerHTML=['紀事','居民','聚落'].map((s,i)=>'<button class="'+(page===i?'active':'')+'" onclick="tab('+i+')">'+icon(['book','person','hut'][i])+s+'</button>').join('')+'<button onclick="togglePanel()">×</button>'
+ $('side').scrollTop=0}
+ if($('side').hidden)return
+ let h=''
+ if(page===0){
+ h='<div class="row"><b>'+eras[w.era]+'</b><small>世界 #'+seed+'</small></div><div class="line"><div style="width:'+(w.era+1)*20+'%"></div></div><p>'+['帶回 6 木材與 1 石材，建造首間木屋。','為新聚落開墾第一塊農田。','建造市集，交換聚落間的剩餘物資。','建造學舍，累積技術以興建風車。','風車提高農田收成，觀察資源如何分配。'][w.era]+'</p><h3>島嶼紀事</h3>'
+ h+=w.log.slice(0,30).map(l=>'<div class="event" '+(l.x!=null?'style="cursor:pointer" onclick="locate('+l.x+','+l.y+')"':'')+'>'+icon(l.k)+'<div><small>第 '+l.d+' 日</small>'+l.msg+'</div></div>').join('')
+ if(w.log.length===1)h+='<p>點選地圖上的居民查看行動，或按 5× 加快拓荒。</p>'
+ }else if(page===1){
+ let a=w.people[selected]
+ if(!a){if(!force&&$('list')){roster();return}
+ h='<h3>居民名冊 · '+pop.length+' 人在世</h3><input placeholder="搜尋姓名、聚落或職業" oninput="query=this.value;roster()"><div id="list"></div>'}
+ else{
+ let friends=Object.entries(a.bonds).filter(([id,n])=>n>=3).sort((a,b)=>b[1]-a[1])
+ h='<div class="row"><button onclick="selected=-1;tab(1)">‹ 名冊</button><button onclick="watch('+a.id+')">定位追蹤</button></div><h3>'+a.name+'　<b>'+(a.hp?jobs[a.job]:'已離世')+'</b></h3><p>'+names[a.town]+' · '+traits[a.trait]+'的'+roles[a.role]+'</p>'
+ let why=['尋找可採收的野果','為房舍和維護備料','為農田與學舍採石','利用已開墾的土地生產糧食',a.food+a.wood+a.rock?'把物資送回共同倉庫':'回聚落補充糧食','回聚落恢復體力','前往其他聚落尋找交易機會','附近資源不足，向外探索'][a.job]
+ if(a.hp)h+='<p>'+why+'。'+(a.target&&!a.work?'距離目的地 '+Math.ceil(dist(a,a.target))+' 格。':'')+'</p>'
+ h+=meter('飽足',a.full)+meter('體力',a.energy)+meter('健康',a.hp)+metric('攜帶物資',a.food+' 糧　'+a.wood+' 木　'+a.rock+' 石')+metric('採集經驗',a.skill)
+ h+='<h3>朋友 · '+friends.length+'</h3>'+friends.slice(0,4).map(([i])=>'<button onclick="watch('+i+')">'+w.people[i].name+'</button>').join('')+'<h3>最近記憶</h3>'+a.mem.map(m=>'<p>'+m+'</p>').join('')}
+ }else if(page===2){
+ let series=w.history.map(r=>r[0]),peak=Math.max(1,...series)
+ h='<h3>全島存糧 · 近 '+series.length+' 日</h3><div style="height:48px;display:flex;gap:1px;align-items:end">'+series.map(n=>'<div title="'+n+' 糧" style="flex:1;background:#81d9b2;height:'+Math.max(2,100*n/peak)+'%"></div>').join('')+'</div>'+metric('跨村交易',w.trades+' 次')+metric('飢餓居民',pop.filter(a=>a.full<25).length+' 人')
+ for(let v of w.towns)h+='<div style="border-top:1px solid #ffffff26"><div class="row"><b>'+names[v.id]+' · '+pop.filter(a=>a.town===v.id).length+' 人</b><button onclick="locate('+v.x+','+v.y+')">定位</button></div><p>糧 '+v.food+'　木 '+v.wood+'　石 '+v.rock+'</p><p>'+types.map((t,i)=>t+' '+v.count[i]).join('　')+'</p></div>'
+ }else h='<h3>觀察世界</h3><p>拖曳地圖，滾輪縮放。點居民跟隨，空白鍵暫停，Esc 回到全島。每 8 秒一天，12 天換季。右上選單可手動存讀進度。</p><h3>居民如何決定</h3><p>100 名居民採用本機規則式 AI。飢餓、體力、分工及庫存影響行動。採集會消耗資源，回村交貨後才能建造。聚落旗幟是集合點。</p><p>反覆相遇會交朋友。冬天消耗更多食物，長期挨餓可能死亡。此版本聚焦開拓世代，沒有生育。職業分布、飢餓與住房缺口會改變建造優先順序。每日扣除公共口糧、損耗及房田維護。</p><h3>干預實驗</h3><p>選植樹或野果再點草地。乾旱清空野果並壓低農產，降雨立即解除乾旱。先儲存，再比較兩種結果。</p><button onclick="tab(0)">返回紀事</button>'
+ $('info').innerHTML=h
+ if(page===1&&selected<0){$('info').querySelector('input').value=query;roster()}
+}
+$('more').innerHTML=icon('menu');$('panelbtn').innerHTML=icon('panel');$('home').innerHTML=icon('focus')
+$('side').hidden=innerWidth<951
+init();if(innerWidth<600)zoom=1.52;terrain();refresh(true)
+let last=performance.now(),ui=last,paint=0
+function loop(now){
+ tickDebt+=Math.min(.2,(now-last)/1000)*rate*8;last=now
+ let n=0;while(tickDebt>=1&&n++<100){step();tickDebt--}
+ if(now-paint>31){draw();paint=now}if(now-ui>360){refresh();ui=now}
+ requestAnimationFrame(loop)}
+requestAnimationFrame(loop)
+</script></html>
