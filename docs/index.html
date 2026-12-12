@@ -11,9 +11,25 @@
 .tools details{width:100%;min-width:0}.tools summary{width:fit-content;cursor:pointer;font-size:14px;line-height:36px;color:#dbe3df}.tools button{position:absolute;right:0;top:15px;display:flex;align-items:center;gap:6px;background:#222c2d;color:#e5ece9;font-weight:600;min-height:36px}.tools button:hover{background:#344445}.tools button[data-ok]{color:#98efc0}
 .tools pre{white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.7 ui-monospace,monospace;background:#1a2122;padding:15px;border-radius:6px;color:#f2f4ef;user-select:all;max-height:320px;overflow:auto}
 .tools p{font-size:13px;margin-top:8px}.tools p:empty{display:none}.tools .warning{color:#ffc17c}
-article{align-items:stretch}.project{align-self:stretch}.tools{align-self:start;width:100%}@media(min-width:801px){article{grid-template-rows:auto auto;row-gap:0}.project{display:grid;grid-row:span 2;grid-template-rows:subgrid}}
+article{align-items:stretch}.project{align-self:stretch}.tools{align-self:start;width:100%}@media(min-width:801px){article{grid-template-rows:auto auto auto;row-gap:0}.project{display:grid;grid-row:span 3;grid-template-rows:subgrid}}
 @media(min-width:801px) and (max-width:990px){.tools summary{font-size:12px}.tools button{padding:7px 9px}}
 @media(min-width:801px) and (max-height:850px){section{margin:24px 0}h1{font-size:clamp(46px,6vw,78px);margin:0 0 8px}figure{aspect-ratio:1.85}.work p{margin-bottom:12px}.tools{margin-top:12px;padding-top:10px}.tools button{top:10px}}
+#journey{margin:64px auto 0;border-top:1px solid #475251;padding-top:36px;scroll-margin-top:10px}
+#journey h2{font-size:clamp(26px,4vw,50px);margin:12px 0}
+#journey>p{letter-spacing:normal;font-size:15px}
+#journey ol{list-style:none;margin:32px 0;padding:0}
+#journey li{display:grid;grid-template-columns:minmax(200px,31%) minmax(0,1fr);gap:clamp(24px,4vw,60px);padding:0 0 38px 36px;border-left:1px solid #465350;position:relative;margin-left:7px}
+#journey li:last-child{border-color:transparent;padding-bottom:0}
+#journey li:before{content:"";position:absolute;top:5px;left:-7px;width:13px;height:13px;border-radius:50%;background:#ffbd71;box-shadow:0 0 0 5px #101415}
+#journey img{height:auto;border-radius:6px}
+#journey .tools{display:block;border:0;padding:0;margin:0}
+#journey h3{margin:6px 0 12px;font-size:clamp(18px,2vw,24px);line-height:1.4}
+#journey pre{font:16px/1.8 system-ui,"Microsoft JhengHei",sans-serif;max-height:none;margin:0;overflow:visible}
+#journey button{position:static;float:right;margin:0 0 8px 12px}
+#journey strong,.journeyLink{font-size:14px;color:#ffc17c}
+.journeyLink{display:block;margin-top:12px;width:fit-content;border-bottom:1px solid #835e37;padding:4px 0}
+#journey a:hover img{transform:none;outline:2px solid #ffc17c}
+@media(max-width:750px){#journey li{grid-template-columns:1fr;padding-left:20px;gap:18px}#journey pre{font-size:15px;padding:12px}#journey h3{clear:both}#journey img{max-width:420px}#journey{margin-top:36px}}
 </style>
 <header><strong>POIROTW66 / LAB</strong><a href="https://github.com/poirotw66/gpt-6-3-extra">GitHub ↗</a></header>
 <main>
@@ -68,8 +84,53 @@ Use the best achievable quality within available hardware.</pre></details>
 <div class="tools">
 <details><summary>One-shot 原始提示詞</summary><p>初版挑戰是讓機器人學走路。小馬外觀、配種、養成與聯賽是後續追加的功能。</p><pre tabindex="0">好，就挑戰自我學習機器人，直接 one-shot 做出來，讓我可以在瀏覽器裡看牠們怎麼從完全不會走路，一代一代演化到學會走路。</pre></details>
 <button type="button" aria-label="複製 晨星牧場 原始提示詞"><svg width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="7" y="7" width="11" height="11" rx="2"/><path d="M13 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h1"/></svg><span aria-live="polite">複製</span></button>
-</div></div>
+</div><a class="journeyLink" href="#journey">從機器狗到養馬遊戲 · 看 6 次追加提示詞 ↓</a></div>
 </article>
+<section id="journey" aria-labelledby="journeyTitle">
+<strong>晨星牧場　 /　開發紀錄</strong>
+<h2 id="journeyTitle">從機器狗到養馬遊戲</h2>
+<p>先用第一段讓機器人學走路。等每一版完成，再把下一段貼進同一個對話，看看你的牧場會變成什麼樣子。</p>
+<ol>
+<li id="step-0">
+<a href="journey/lab.jpg" aria-label="放大截圖 · 讓機器狗學走路"><img loading="lazy" src="journey/lab.jpg" width="928" height="580" alt="讓機器狗學走路的遊戲畫面"></a>
+<div class="tools"><button type="button" aria-label="複製 最初的 One-shot 讓機器狗學走路"><svg width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="7" y="7" width="11" height="11" rx="2"/><path d="M13 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h1"/></svg><span aria-live="polite">複製</span></button>
+<strong>最初的 One-shot</strong><h3>讓機器狗學走路</h3>
+<pre tabindex="0">好，就挑戰自我學習機器人，直接 one-shot 做出來，讓我可以在瀏覽器裡看牠們怎麼從完全不會走路，一代一代演化到學會走路。</pre></div></li>
+<li id="step-1">
+<a href="journey/rainbow.jpg" aria-label="放大截圖 · 換上小馬外觀，加上終點線"><img loading="lazy" src="journey/rainbow.jpg" width="820" height="510" alt="換上小馬外觀，加上終點線的遊戲畫面"></a>
+<div class="tools"><button type="button" aria-label="複製 追加 01 換上小馬外觀，加上終點線"><svg width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="7" y="7" width="11" height="11" rx="2"/><path d="M13 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h1"/></svg><span aria-live="polite">複製</span></button>
+<strong>追加 01</strong><h3>換上小馬外觀，加上終點線</h3>
+<pre tabindex="0">欸，這個很好笑欸。那你可不可以做一個就是皮膚可以切換的功能，因為現在是機器狗嘛，那我想要可能是小馬，真實小馬，彩虹小馬，就是訓練馬的，變成訓練馬的遊戲。你可不可以有一個地方可以更換機器人的皮膚啊。然後我覺得這個視角還可以啦。那有一個意見就是說，到達終點那邊可以拉一條線，然後就是去判斷說誰變成了第一名，然後這個第一名的數字也是可以稍微統計一下。</pre></div></li>
+<li id="step-2">
+<a href="journey/Stable.jpg" aria-label="放大截圖 · 為每匹馬建立身分與戰績"><img loading="lazy" src="journey/Stable.jpg" width="896" height="560" alt="為每匹馬建立身分與戰績的遊戲畫面"></a>
+<div class="tools"><button type="button" aria-label="複製 追加 02 為每匹馬建立身分與戰績"><svg width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="7" y="7" width="11" height="11" rx="2"/><path d="M13 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h1"/></svg><span aria-live="polite">複製</span></button>
+<strong>追加 02</strong><h3>為每匹馬建立身分與戰績</h3>
+<pre tabindex="0">欸，那這樣不是 1 號跟 2 號會一直贏嗎？可不可以讓每匹馬都有自己的名字跟編號，然後可以看到牠的血統、歷代成績跟拿過幾次第一名，讓我可以挑一匹自己喜歡的馬來培養。</pre></div></li>
+<li id="step-3">
+<a href="journey/Foal.jpg" aria-label="放大截圖 · 挑選雙親，培養自己的小馬"><img loading="lazy" src="journey/Foal.jpg" width="850" height="552" alt="挑選雙親，培養自己的小馬的遊戲畫面"></a>
+<div class="tools"><button type="button" aria-label="複製 追加 03 挑選雙親，培養自己的小馬"><svg width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="7" y="7" width="11" height="11" rx="2"/><path d="M13 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h1"/></svg><span aria-live="polite">複製</span></button>
+<strong>追加 03</strong><h3>挑選雙親，培養自己的小馬</h3>
+<pre tabindex="0">欸，那我可不可以自己挑兩匹馬來配種啊？讓小馬繼承爸爸媽媽的外觀跟走路的能力，然後我可以自己幫牠取名字，從小開始培養牠。
+
+ 增加一些比較特別的基因或是外觀，讓整個遊戲變得比較有趣一點。</pre></div></li>
+<li id="step-4">
+<a href="journey/FamilyResult.jpg" aria-label="放大截圖 · 自辦親子賽，挑戰爸媽的紀錄"><img loading="lazy" src="journey/FamilyResult.jpg" width="800" height="520" alt="自辦親子賽，挑戰爸媽的紀錄的遊戲畫面"></a>
+<div class="tools"><button type="button" aria-label="複製 追加 04 自辦親子賽，挑戰爸媽的紀錄"><svg width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="7" y="7" width="11" height="11" rx="2"/><path d="M13 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h1"/></svg><span aria-live="polite">複製</span></button>
+<strong>追加 04</strong><h3>自辦親子賽，挑戰爸媽的紀錄</h3>
+<pre tabindex="0">欸，那我可不可以自己辦一場比賽啊？讓我從馬房裡挑幾匹自己培養的馬出來同場比賽，甚至可以讓小馬跟牠的爸爸媽媽比，看牠有沒有超越爸媽，然後最後有個名次跟完賽時間的排行榜。</pre></div></li>
+<li id="step-5">
+<a href="Dusk.png" aria-label="放大截圖 · 充實養成玩法，改造牧場畫面"><img loading="lazy" src="Dusk.png" width="1366" height="810" alt="充實養成玩法，改造牧場畫面的遊戲畫面"></a>
+<div class="tools"><button type="button" aria-label="複製 追加 05 充實養成玩法，改造牧場畫面"><svg width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="7" y="7" width="11" height="11" rx="2"/><path d="M13 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h1"/></svg><span aria-live="polite">複製</span></button>
+<strong>追加 05</strong><h3>充實養成玩法，改造牧場畫面</h3>
+<pre tabindex="0">这个小马游戏，小马培养游戏特别的有趣。那我希望你就是帮我把这一个小马游戏的游戏性啊，然后各个功能都做得完善一点，缺了什么功能就帮我补上去。然后如果觉得想要优化一下游戏的美术素材，就是整个游戏的界面的话，你都可以直接地使用 ImageGen 的这个工具来产生一些素材。那就这样开始实做，可以指派复数个，就是多个 sub agent 来提升效率。</pre></div></li>
+<li id="step-6">
+<a href="journey/FinalCup.png" aria-label="放大截圖 · 和 AI 牧場爭奪世界冠軍"><img loading="lazy" src="journey/FinalCup.png" width="1280" height="840" alt="和 AI 牧場爭奪世界冠軍的遊戲畫面"></a>
+<div class="tools"><button type="button" aria-label="複製 追加 06 和 AI 牧場爭奪世界冠軍"><svg width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="7" y="7" width="11" height="11" rx="2"/><path d="M13 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h1"/></svg><span aria-live="polite">複製</span></button>
+<strong>追加 06</strong><h3>和 AI 牧場爭奪世界冠軍</h3>
+<pre tabindex="0">欸，那可不可以做一個聯賽系統啊？就是除了我自己的馬以外，還有其他 AI 經營的牧場，牠們也會自己配種跟訓練，然後我可以派我的馬去跟牠們比賽，從新手賽一路挑戰到世界冠軍，贏了還可以拿獎金來升級我的牧場。</pre></div></li>
+</ol>
+<a class="action" href="StrideLab.html">試玩現在的晨星牧場 →</a>
+</section>
 </main>
 <footer>POIROTW66　/　2026<a href="shots.jpg">短片分鏡一覽 ↗</a></footer>
 <dialog aria-label="The Last Light"><div><b>The Last Light</b><button autofocus>關閉 ×</button></div><video controls playsinline preload="none" poster="poster.jpg" src="the-last-light.mp4"></video></dialog>
@@ -97,7 +158,8 @@ for(const tools of document.querySelectorAll('.tools')){
    button.focus({preventScroll:true})
   }
   if(!ok){
-   tools.querySelector('details').open=true
+   const details=tools.querySelector('details')
+   if(details)details.open=true
    const note=document.createElement('p')
    note.className='warning'
    note.setAttribute('role','alert')
