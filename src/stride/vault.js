@@ -161,7 +161,10 @@ function vaultParse(json){
    for(const r of h.rows)check(typeof r.name==='string'&&int(r.i,4)&&int(r.rank,5)&&(r.time===null||num(r.time,18)))
   }
  }
- if(data.ranchData!=null)check(obj(data.ranchData))
+ if(data.ranchData!=null){
+  check(obj(data.ranchData))
+  if(data.ranchData.yard!=null)check(validYard(data.ranchData.yard))
+ }
  if(data.skin!=null)check(int(data.skin,2))
  if(data.selected!=null)check(lane(data.selected))
  return data

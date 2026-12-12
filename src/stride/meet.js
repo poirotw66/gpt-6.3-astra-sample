@@ -92,6 +92,7 @@ function showChoices(){
  $('count').textContent='已選 '+entries.length+' / 8'
 }
 function setupMeet(ids,opts=cupOptions,isReplay=false){
+ closePodium()
  const field=opts.field,genes=ids.map(u=>u<0?field?.[-u-1]?.g:raceGene(u))
  if(ids.length<2||ids.length>8||new Set(ids).size!==ids.length||!genes.every(Boolean))return
  if(!meet)raceBack={mode,paused:dialogPaused,speed,tracking,angle,elev,zoom,selected}
@@ -111,6 +112,7 @@ function setupMeet(ids,opts=cupOptions,isReplay=false){
 }
 function leaveMeet(){
  if(!meet)return
+ closePodium()
  ;({mode,paused,speed,tracking,angle,elev,zoom,selected}=raceBack)
  meet=null;raceBack=null;debt=0;lastTime=performance.now()
  document.body.classList.remove('racing')
@@ -139,6 +141,10 @@ function meetStep(){
  else if(!m.replay){
  cups.unshift(result);cups.length=Math.min(30,cups.length)
  if(typeof meetFinished==='function')meetFinished(result)
+ }
+ if(!m.replay&&result.rows[0].rank){
+  for(const row of result.rows)if(row.uid>0&&row.rank===1)rememberHorse(row.uid,m.field?8:7)
+  openPodium(result.rows)
  }
  meetHUD();buttons()
  }
@@ -186,6 +192,8 @@ function meetHUD(){
   }
  }
  $('rerun').hidden=!m.done||!!m.field
+ $('prizeView').hidden=!m.done||!top.rank
+ $('prizeView').textContent=m.podium?'返回賽道':'觀看頒獎'
 }
 function meetButtons(){
  $('modes').replaceChildren();$('playback').replaceChildren()

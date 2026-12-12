@@ -63,6 +63,36 @@ async function test() {
     for (const width of [1152, 390]) {
       await page.setViewportSize({ width, height: width === 390 ? 844 : 656 });
       await page.evaluate("resize()");
+      for (const wave of [1, 2]) {
+        const result = await page.evaluate((wave) => {
+          start();
+          en = [];
+          next = 999;
+          cd[0] = 999;
+          t = 30 * wave - 0.01;
+          for (let i = 0; i < 70; i++) tick(0.016);
+          draw();
+          const guard = en.find((e) => e.guard);
+          const id = guard.cast.id;
+          for (let i = 0; i < 42; i++) tick(0.016);
+          const released = wave === 1 ? guard.rush > 0 : shots.length === 9;
+          loot = [
+            { x: 800, y: 800 },
+            { x: 800, y: 800, heal: true },
+          ];
+          hit(guard, 999);
+          tick(0.016);
+          return [id, released, !!loot[0].pull, !!loot[1].pull];
+        }, wave);
+        assert.deepEqual(result, [3 - wave, true, true, false]);
+      }
+      await page.evaluate("start();xp=need;level()");
+      assert.equal(await page.locator(".choice").count(), 3);
+      await page.locator(".choice").first().click();
+      assert.equal(
+        await page.evaluate('mode==="play"&&skills.reduce((a,b)=>a+b)===2'),
+        true,
+      );
       for (const fury of [false, true]) {
         const result = await page.evaluate((rage) => {
           start();

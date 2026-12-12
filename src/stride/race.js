@@ -1,11 +1,16 @@
 
 let skin=1, race=null, replayRace=null
-function stride(b,frame,playback){
+function trainingStep(b,frame){
  const old=b.x
  tick(b,frame)
  if(!b.down&&old<finishX&&b.x>=finishX){
-  let time=(frame+(finishX-old)/(b.x-old))/HZ, prior=playback?replayRace:race
-  b.cross=time
+  b.cross=(frame+(finishX-old)/(b.x-old))/HZ
+  return true
+ }
+}
+function stride(b,frame,playback){
+ if(trainingStep(b,frame)){
+  const time=b.cross, prior=playback?replayRace:race
   if(prior&&time===prior.time)(prior.ties??=[]).push(b.id)
   if(!prior||time<prior.time){
    const result={id:b.id,time,uid:b.uid}
@@ -32,7 +37,7 @@ function oval(p,c,x,y,z,a,b,d,rot=0){
  let o=part(p,sphere,c,x,y,z);o.scale.set(a,b,d);o.rotation.z=rot;return o
 }
 function horse(i){
- let base=group(scene),body=group(base),legs=[],shell=[],eyes=[],coats=[],locks=[]
+ let base=group(scene),body=group(base),legs=[],shell=[],eyes=[],coats=[],locks=[],ears=[],lids=[]
  let shade=part(base,new T.PlaneGeometry(2.42,1.25),new T.MeshBasicMaterial({map:shadowTex,transparent:true,depthWrite:false}),0,.005,0)
  shade.rotation.x=-pi/2;shade.castShadow=shade.receiveShadow=false
  const coat=(p,...args)=>{let o=oval(p,white,...args);coats.push(o);return o}
@@ -50,10 +55,11 @@ function horse(i){
  oval(face,0xffefda,.238,.009,0,.211,.039,.043,-.61)
  for(let s of [-1,1]){
   let ear=coat(face,-.078,.207,.095*s,.057,.144,.047,.2)
-  ear.rotation.x=s*.29
-  oval(face,0xd3817d,-.041,.226,.103*s,.026,.091,.028,.19).rotation.x=s*.29
-  oval(face,0x201b25,.109,.037,.166*s,.045,.048,.025)
-  oval(face,0xffffff,.124,.053,.187*s,.012,.013,.009)
+  ear.rotation.x=s*.29;ears.push(ear)
+  const pink=oval(face,0xd3817d,-.041,.226,.103*s,.026,.091,.028,.19)
+  pink.rotation.x=s*.29;ears.push(pink)
+  lids.push(oval(face,0x201b25,.109,.037,.166*s,.045,.048,.025))
+  lids.push(oval(face,0xffffff,.124,.053,.187*s,.012,.013,.009))
   oval(face,0x1f1417,.441,-.187,.108*s,.032,.018,.014,.35)
   let patch=box(body,.42,.275,.037,dark,-.103,.12,.295*s,.018);shell.push(patch)
   let num=part(body,new T.PlaneGeometry(.355,.218),new T.MeshBasicMaterial({map:plate,transparent:true}),-.103,.12,.316*s)
@@ -84,7 +90,7 @@ function horse(i){
   let toe=oval(shin,0x2a2324,.017,-.4,0,.106,.081,.087)
   legs.push({thigh,shin,toe})
  }
- return {base,body,shell,eyes,legs,coats,locks,tail,face,plate,shade,saddle,...extras(body,face)}
+ return {base,body,shell,eyes,legs,coats,locks,tail,face,plate,shade,saddle,ears,lids,...extras(body,face)}
 }
 let horses
 function wear(n){

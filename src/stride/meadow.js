@@ -13,7 +13,8 @@ function grassland(){
  let form=[new T.BoxGeometry(),new T.DodecahedronGeometry(.5,0),new T.CylinderGeometry(.5,.53,1,10),new T.ConeGeometry(.5,1,8),new T.ConeGeometry(.7,1,4,1,false,pi/4)]
  let prefab=new T.Object3D()
  const makeBank=(side)=>{
- let root=group(scene),queue=form.map(()=>[])
+ let root=group(scene),low=form.map(()=>[]),tall=form.map(()=>[]),queue=low
+ root.userData.scenery=group(root)
  function stamp(kind,c,x,y,z,w,h,d,rot=0,tilt=0){
  prefab.position.set(x,y,z*side);prefab.scale.set(w,h,d);prefab.rotation.set(tilt,0,rot);prefab.updateMatrix()
  queue[kind].push([prefab.matrix.clone(),new T.Color(c)])
@@ -31,6 +32,7 @@ function grassland(){
  for(let k=0;k<3;k++)stamp(1,[gold,birch,coral][(i+27+j)%3],x+j*.4+R()*.3-.15,s*.61,.48+R()*.14,.075,.074,.067)
  }
  }
+ queue=tall
  for(let i=0;i<76;i++){
  let x=R()*46-11,z=1+R()*13
  if(side<0&&z<5&&x>-6&&x<11)continue
@@ -39,11 +41,13 @@ function grassland(){
  if(i%4===0)for(let k=0;k<3;k++)stamp(3,leaf[k],x,size*(1.04+.41*k),z,(1.17-.23*k)*size,1.28*size,(1.17-.23*k)*size)
  else for(let k=0;k<3;k++)stamp(1,leaf[(i+k)%4],x+size*(k-1)*.305,size*(k===1?1.54:1.21),z+size*R()*.28,size*1.11,size*1.28,size)
  }
+ queue=low
  for(let i=0;i<160;i++){
  let x=R()*45-10,z=.8+R()*6
  stamp(1,leaf[i%4],x,.032,z,.28,.18,.32)
  stamp(1,i%2?birch:gold,x,.122,z,.082,.09,.074)
  }
+ queue=tall
  if(side<0){
  for(let pos of [-3.6,8.8]){
  for(let k=0;k<4;k++){
@@ -71,12 +75,12 @@ function grassland(){
  stamp(0,birch,x,.629,2,1.6,.12,.9)
  }
  }
- for(let k=0;k<queue.length;k++){
- let items=queue[k]
+ for(let batch of [low,tall])for(let k=0;k<batch.length;k++){
+ let items=batch[k]
  if(!items.length)continue
  let m=new T.InstancedMesh(form[k],new T.MeshStandardMaterial({roughness:.9,flatShading:true}),items.length)
  items.forEach(([a,c],i)=>{m.setMatrixAt(i,a);m.setColorAt(i,c)})
- m.castShadow=true;m.receiveShadow=true;root.add(m)
+ m.castShadow=true;m.receiveShadow=true;const parent=batch===low?root:root.userData.scenery;parent.add(m)
  }
  return root
  }

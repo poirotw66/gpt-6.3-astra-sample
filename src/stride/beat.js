@@ -71,7 +71,7 @@ function finishBeat(d){
  if(prize&&h.beatRound!==gen){
   h.beatRound=gen
   let c=ranchState(u),add=Math.min(100-c.bond,8*prize)
-  c.bond+=add;ranchData.peak=Math.max(c.bond,ranchData.peak)
+  c.bond+=add;rememberHorse(u,9);ranchData.peak=Math.max(c.bond,ranchData.peak)
   h.extraDrill=prize*2
   msg='親密 +'+add+' · 下輪專項訓練加練 '+h.extraDrill+' 次。'
  }

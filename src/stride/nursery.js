@@ -47,7 +47,7 @@ function costume(m,u,kind){
  m.locks.forEach(([o,j])=>o.material=mat(kind===2?rainbow[(j+b)%6]:manes[b]))
  m.horn.visible=c===2||c===4;m.wings.visible=c>=3;m.spots.visible=c===1
 }
-function portrait(id,u){
+function portrait(id,u,pose=null){
  let out=$(id)
  if(!out)return
  if(!studio){
@@ -65,6 +65,7 @@ function portrait(id,u){
  m.body.scale.setScalar(.36+.64*sizeAt(u))
  m.body.position.y=(sizeAt(u)-1)*.3
  m.body.rotation.y=0
+ if(pose)pose(m);else animateHorse(m,0,0,0)
  let g=m.plate.image.getContext('2d');g.clearRect(0,0,128,80);g.fillStyle='white';g.font='bold 54px Arial';g.textAlign='center';g.fillText(u,64,59,116);m.plate.needsUpdate=true
  const rect=renderer.getViewport(new T.Vector4()),dim=renderer.getSize(new T.Vector2())
  let w=Math.min(dim.x,dim.y*1.426,500),h=w/1.426

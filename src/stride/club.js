@@ -58,8 +58,29 @@ function clubHud(){
  let n=ranchHint()
  $('badgeN').hidden=!n;$('badgeN').textContent=n
  $('detail').title='點選馬名查看檔案或收藏'
- $('camp').hidden=!pet;let totalBonus=pet?ranchBonus(pet)+(stud[pet].extraDrill||0):0; $('quick').textContent=pet?'♥ '+nameOf(pet)+'　'+programs[plan]+'訓練'+(totalBonus?'  +'+totalBonus:''):'選一匹馬開始培養'
- $('quick').title=pet?'開啟培養中馬匹的檔案':'開啟馬房'
+ $('camp').hidden=!pet;let totalBonus=pet?ranchBonus(pet)+(stud[pet].extraDrill||0):0; $('quick').textContent=pet?'♥ '+nameOf(pet)+'　'+programs[plan]+'訓練'+(totalBonus?'  +'+totalBonus:''):'試跑選馬 · 開始培養'
+ $('quick').title=pet?'開啟培養中馬匹的檔案':'比較現役馬匹的六秒試跑'
+ $('followPet').hidden=!pet
+ if(pet){
+  const horse=stud[pet],last=horse.log.at(-1)
+  const result=!last?'等待首場成績':last[3]!=null?'第 '+last[2]+' 名 · '+last[3].toFixed(3)+' s':(last[5]===2?'出界':last[5]?'跌倒':'未完賽')+' · '+format(last[4])+' m'
+  $('petResult').textContent=(last?'第 '+last[0]+' 代　':'')+result
+  $('petGrowth').textContent=horse.own&&horse.log.length<8?'成年 '+horse.log.length+'/8':'步態進步 '+horse.improved+' 次'
+ }
+}
+function scout(){
+ const candidates=pop.map(({uid,g})=>{
+  const b=birth(g,0)
+  tick(b,0)
+  for(let f=0;f<LIMIT&&!b.down;f++)trainingStep(b,f)
+  return {uid,run:b}
+ }).sort((a,b)=>((a.run.cross??Infinity)-(b.run.cross??Infinity))||b.run.x-a.run.x).slice(0,3)
+ const cards=candidates.map(({uid,run},i)=>{
+  const status=run.cross!=null?'完賽 '+run.cross.toFixed(3)+' s':(run.down?(Math.abs(run.z)>1.15?'出界':'跌倒'):'未完賽')+' · '+format(run.x)+' m'
+  return '<div class="scout"><canvas width="240" height="168" id="scout'+i+'"></canvas><div>'+link(uid)+'<small>'+talents[dna(uid)[3]]+'　'+status+'</small></div><button class="primary" data-do="pick" data-u="'+uid+'">培養</button></div>'
+ }).join('')
+ stablePage('<h2>挑選第一匹夥伴</h2><p>現役 16 匹各試跑 6 秒，先比 3 公尺完賽時間，未完賽再比前進距離。試跑不計入戰績。</p>'+cards+'<p>點馬名看血統。指定培養後，牠會每代留隊，還能選擇訓練方向。</p><button data-do="list">查看全部馬匹</button>')
+ candidates.forEach(({uid},i)=>portrait('scout'+i,uid))
 }
 function savedIds(){return stud.flatMap((h,i)=>h?.star||h?.trials||h?.lastG?[i]:[])}
 function shelfButton(){return '<div class="row shelfLinks"><button data-club="book" class="blood">血統圖鑑</button><button class="blood" data-club="shelf">★ 收藏與歷屆夥伴</button></div>'}
@@ -74,7 +95,7 @@ function clubTools(u,current){
  (runs.length?'<details><summary>近期自辦賽 · '+runs.length+' 場，'+runs.filter(r=>r.rank===1).length+' 勝</summary>'+runs.map(r=>'<div class="row past"><span>'+r.d+' m · '+(r.w==='wind'?'逆風':'無風')+'</span><b>'+(r.rank?'第 '+r.rank+' 名 · '+r.time.toFixed(3)+' s':r.status)+'</b></div>').join('')+'</details>':'')
 }
 function guide(){
- return '<div class="hero"><h2>晨星牧場</h2><small>Stride Lab</small></div><h3>從第一匹馬開始</h3><p>打開馬房，選一匹喜歡的馬，按「指定培養」。也可以在跑道點馬匹或名字，直接看檔案。收藏能保留牠的步態，不必一直佔用培養名額。從馬房的血統圖鑑可找到想要的特徵。自動繁育的馬有約八分之一機會出現毛色、鬃毛或裝飾變異。</p><p>在牧場可以梳毛、餵食或陪跑。點「節奏陪練」，跟著小馬的步頻踏拍，爭取親密度和加練次數。也能在主畫面用「集訓」直達成年、完賽或奪冠，目標達成就暫停。達成任務後要記得領獎，才能替換馬鞍。</p><p>成年後到配種室挑雙親。自辦賽可選短程、標準或耐力，也能開啟逆風挑戰。成績另記，不會改變訓練排名。</p><p>拖曳旋轉，滾輪或雙指縮放，空白鍵暫停。長期遊玩請在「存檔」保留手動進度，或匯出備份到自己的電腦。</p>'
+ return '<div class="hero"><h2>晨星牧場</h2><small>Stride Lab</small></div><h3>佈置與陪伴</h3><p>點「佈置」進入 3D 牧場。點中央的小馬摸摸牠，在牧場的「相伴日誌」回顧相處的時刻。點選設施後點空地，或直接拖動物件。按「儲存佈置」完成。自辦賽與聯賽有人完賽時，前三名將登上頒獎台。</p><h3>從第一匹馬開始</h3><p>打開馬房，選一匹喜歡的馬，按「指定培養」。也可以在跑道點馬匹或名字，直接看檔案。收藏能保留牠的步態，不必一直佔用培養名額。從馬房的血統圖鑑可找到想要的特徵。自動繁育的馬有約八分之一機會出現毛色、鬃毛或裝飾變異。</p><p>在牧場可以梳毛、餵食或陪跑。點「節奏陪練」，跟著小馬的步頻踏拍，爭取親密度和加練次數。也能在主畫面用「集訓」直達成年、完賽或奪冠，目標達成就暫停。達成任務後要記得領獎，才能替換馬鞍。</p><p>成年後到配種室挑雙親。自辦賽可選短程、標準或耐力，也能開啟逆風挑戰。成績另記，不會改變訓練排名。</p><p>拖曳旋轉，滾輪或雙指縮放，空白鍵暫停。長期遊玩請在「存檔」保留手動進度，或匯出備份到自己的電腦。</p>'
 }
 function adjustLabels(list){
  if(!showTags||mode===1)return
@@ -111,7 +132,8 @@ function initClub(){
  $('pair').innerHTML=icon('heart')+'配種'
  $('host').innerHTML=icon('flag')+'自辦賽'
  $('shelf').onclick=shelf
- $('quick').onclick=()=>pet?dossier(pet):stable()
+ $('quick').onclick=()=>pet?dossier(pet):scout()
+ $('followPet').onclick=()=>{select(pop.findIndex(b=>b.uid===pet));change(2)}
  $('tags').innerHTML=icon('tag')
  $('tags').onclick=()=>{showTags=!showTags;$('tags').classList.toggle('dim',!showTags)}
  let lightIndex=0

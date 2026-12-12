@@ -91,7 +91,7 @@ function frame(time){
  if(!paused&&!document.hidden){debt+=Math.min(.1,(time-lastTime)/1000)*speed*HZ;while(debt>=1){advance();debt--}}
  lastTime=time
  if(!document.hidden){
-  if((!paused&&!document.hidden)||time-lastPaint>90){clubEffects(time);render();lastPaint=time}
+  if(!paused||time-lastPaint>90||(($("pastureCanvas")&&$("dialog").open)||meet?.podium)&&time-lastPaint>30){clubEffects(time);render();lastPaint=time}
   if(time-lastUI>=120){hud();lastUI=time}
  }
  requestAnimationFrame(frame)

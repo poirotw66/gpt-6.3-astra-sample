@@ -1,0 +1,66 @@
+#places #yardEntry{color:#aff2cd}
+.yardLinks{display:flex;gap:8px;margin-bottom:13px}
+.yardLinks button{background:#27534b;color:#b4ffdc;font-size:13px;flex:auto}
+#horseJournal{padding:0;list-style:none}
+#horseJournal li{padding:12px 0;border-bottom:1px solid #fff2}
+#horseJournal small{display:block;color:#ffdb99}
+#dialog:has(#pasture){padding:14px 16px;width:min(984px,97vw);max-height:97dvh}
+#dialog:has(#pasture)>:is(#closePanel,.row){display:none}
+#pasture{display:grid;grid-template-columns:1fr 244px;column-gap:14px}
+.yardHeading{display:flex;align-items:center;gap:12px;grid-column:1/-1;margin-bottom:10px}
+#yardBond{background:#533347;color:#ffcad7;overflow:hidden;text-overflow:ellipsis}
+#yardFrame{position:relative;min-width:0}
+#pastureCanvas{width:100%;height:clamp(365px,70dvh,620px);display:block;touch-action:none;border-radius:13px;cursor:pointer}
+#yardCam{position:absolute;left:8px;top:8px;display:flex;gap:4px}
+#yardCam button{font-size:14px;padding:9px 12px;background:#153443e3}
+#yardTools{display:flex;flex-direction:column;gap:12px}
+#yardItems{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}
+#yardItems button,#yardActions button{background:#2e4658;font-size:13px;padding:12px 6px}
+#yardItems button i{height:11px;width:11px;border-radius:50%}
+#yardItems [aria-pressed=true]{background:#17624d;outline:1px solid #91f0ba}
+#yardStatus{display:block;color:#ffdf9e;min-height:40px}
+#yardActions,#yardEnd{display:flex;gap:6px}
+#yardActions button,#yardEnd button{flex:auto}
+#yardEnd{margin-top:auto}
+#yardEnd button{padding:12px 5px}
+#pasture.viewOnly :is(#yardItems,#yardActions){display:none}
+#pasture.viewOnly{display:block}
+#pasture.viewOnly #yardTools{margin-top:8px}
+@media(min-width:761px){
+ #pasture.viewOnly #yardTools{flex-direction:row;align-items:center;justify-content:space-between}
+ #pasture.viewOnly #yardStatus{min-height:0}
+ #pasture.viewOnly #yardEnd button{padding-inline:15px}
+}
+#prizeView{color:#ffe1a5;background:#4f4541;margin-bottom:12px}
+#stage.awarding :is(#labels,#camera,#hint){display:none}
+#stage.awarding #view{pointer-events:none}
+#awardBanner{position:absolute;top:16%;left:50%;transform:translateX(-50%);background:#14333aed;border:1px solid #ffd270;color:#ffde86;padding:10px 20px;border-radius:26px;white-space:nowrap;max-width:95%;overflow:hidden;text-overflow:ellipsis;font-size:clamp(14px,1.6vw,22px);font-weight:bold}
+@media(max-width:760px){
+ #dialog:has(#pasture){padding:10px}
+ #pasture{display:block}
+ #pastureCanvas{height:clamp(230px,min(94vw,52dvh),480px)}
+ #yardTools{gap:7px;margin-top:7px}
+ #yardItems{grid-template-columns:repeat(3,1fr);gap:4px}
+ #yardItems button,#yardActions button,#yardEnd button{padding:8px 4px}
+ #yardStatus{min-height:0}
+ #yardCam button{padding:7px 10px}
+ #places button{font-size:12px;gap:3px}
+ #places button svg{display:none}
+ #awardBanner{top:16%}
+}
+@media(max-height:520px) and (min-width:560px){
+ #pasture{display:grid;grid-template-columns:1fr 230px;gap:6px}
+ .yardHeading{margin:0}
+ #yardItems{grid-template-columns:repeat(3,1fr);gap:4px}
+ #yardItems button,#yardActions button,#yardEnd button{padding:7px 3px}
+ #pastureCanvas{height:max(244px,calc(95dvh - 77px))}
+ #yardTools{gap:7px}
+ #yardStatus{min-height:0}
+ #awardBanner{top:22%;font-size:13px;padding:6px 12px}
+}
+
+@media(max-width:560px) and (max-height:660px){
+ #pastureCanvas{height:clamp(206px,calc(94dvh - 304px),300px)}
+ #yardTools{gap:5px}
+ .yardHeading{margin-bottom:6px}
+}

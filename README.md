@@ -2,14 +2,14 @@
 
 [進入展示頁](https://www.bloss0m.com/gpt-6.3-astra-sample/)
 
-四個創作實驗。晨星牧場包含初版之後陸續加入的繁育、照護與聯賽功能。
+一部短片與三款瀏覽器遊戲。展示頁保留原始提示詞，以下遊戲連結指向持續更新的版本。
 
 | 作品 | 體驗 | 原始碼 |
 | --- | --- | --- |
 | The Last Light | [30 秒短片](https://www.bloss0m.com/gpt-6.3-astra-sample/the-last-light.mp4) · [分鏡](docs/shots.jpg) | [Python 3D 場景、動畫與音效](src/film) |
-| 群島紀元 | [觀察 100 位居民](https://www.bloss0m.com/gpt-6.3-astra-sample/Islefolk.html) | [單檔 HTML](docs/Islefolk.html) |
-| 晨星牧場 | [培養小馬與參加聯賽](https://www.bloss0m.com/gpt-6.3-astra-sample/StrideLab.html) | [Three.js 遊戲與測試](src/stride) |
-| 劍落無聲 | [守住霧隱山門](https://www.bloss0m.com/gpt-6.3-astra-sample/SilentSword.html) | [單檔 HTML](docs/SilentSword.html) · [原始與美術提示詞](src/silent-sword) |
+| 群島紀元 | [追蹤家族與開拓航線](https://www.bloss0m.com/gpt-6.3-astra-sample/Islefolk.html) | [單檔 HTML](docs/Islefolk.html) · [玩法與測試](src/islefolk) |
+| 晨星牧場 | [佈置牧場、培養小馬與參加聯賽](https://www.bloss0m.com/gpt-6.3-astra-sample/StrideLab.html) | [Three.js 遊戲與測試](src/stride) |
+| 劍落無聲 | [選俠出陣與合成武學](https://www.bloss0m.com/gpt-6.3-astra-sample/SilentSword.html) | [單檔 HTML](docs/SilentSword.html) · [原始與美術提示詞](src/silent-sword) |
 
 ## 執行與更新
 
@@ -17,7 +17,7 @@
 
 GitHub Pages 直接發布 main 分支的 /docs。更新靜態檔案並推送至 main 即可重新部署。
 
-晨星牧場需支援 WebGL 2。存檔留在目前瀏覽器，從離線版搬到網站時請先匯出 JSON，再於網站匯入。修改遊戲後可在 src/stride 執行以下指令更新發行檔。
+三款遊戲都在目前瀏覽器保存進度。《群島紀元》從右上選單手動存讀。《劍落無聲》結算後保留悟性與修行等級。《晨星牧場》需支援 WebGL 2，從離線版搬到網站時請先匯出牧場 JSON，再於網站匯入。修改遊戲後可在 src/stride 執行以下指令更新發行檔。
 
 ```sh
 npm install

@@ -118,8 +118,11 @@ function ids(){
 }
 const tmp=new T.Vector3()
 function render(){
+ if($('dialog').open&&$('pastureCanvas'))return renderPasture()
+ updatePortrait()
  let w=$('stage').clientWidth,h=$('stage').clientHeight,aspect=w/h
  if($('view').clientWidth!==w||renderer.domElement.width!==Math.floor(w*renderer.getPixelRatio())||renderer.domElement.height!==Math.floor(h*renderer.getPixelRatio()))renderer.setSize(w,h,false)
+ if(meet?.podium)return renderPodium(w,h)
  if(tracking&&mode!==3&&!paused)selected=leader().id
  let list=ids(),n=list.length,subject=mode===3?duo[1]:pop[selected],startZ=(n-1)*1.28
  let sx=meet?meetDistance()/2:mode===1?3:mode===3?(duo[0].x+duo[1].x)/2:subject.x
@@ -129,6 +132,7 @@ function render(){
  cam.position.set(Math.sin(angle)*Math.cos(elev),Math.sin(elev),Math.cos(angle)*Math.cos(elev)).multiplyScalar(65).add(center);cam.lookAt(center)
  cam.left=-size*aspect/2;cam.right=-cam.left;cam.top=size/2;cam.bottom=-cam.top;cam.updateProjectionMatrix();cam.updateMatrixWorld()
  light.position.copy(center).add(new T.Vector3(sky===1?-13:-6,sky===1?9:15,-7));light.target.position.copy(center)
+ orchards.forEach((bank,i)=>{bank.userData.scenery.visible=elev>.58||(i?1:-1)*Math.cos(angle)<=0})
  rails.forEach((r,i)=>{r.position.z=orchards[i].position.z=(i?1:-1)*n*1.28;r.position.x=meetDistance()-3})
  for(let i=0;i<N;i++){
  let j=list.indexOf(i),m=rosterModels()[i],tag=labelEls[i]
@@ -146,9 +150,9 @@ function render(){
  m.shell.forEach(p=>p.material=mat(skin?(saddle??(sel?orange:0x284467)):sel?orange:white))
  m.eyes.forEach(p=>p.material=b.down?red:led)
  if(skin){
- const phase=(meet?meet.time:mode===3?rep:t)*.077
- m.tail.rotation.x=.19*Math.sin(phase*.5+i)
- m.face.rotation.z=b.down?-.43:.044*Math.sin(phase*2)
+ const phase=(meet?meet.time:mode===3?rep:t)/HZ
+ animateHorse(m,phase,b.uid,b.down?0:Math.min(1,Math.abs(b.vx)))
+ if(b.down)m.face.rotation.z=-.43
  }
  m.legs.forEach(({thigh,shin,toe},k)=>{if(skin)toe.rotation.z=-b.feet[k].hip+b.feet[k].knee-b.pitch;thigh.rotation.z=b.feet[k].hip;shin.rotation.z=-b.feet[k].knee})
  if(!tag.hidden){

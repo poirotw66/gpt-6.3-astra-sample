@@ -30,10 +30,10 @@ const ranchGoals=[
 function ranchInt(n,max=1e9){return Number.isSafeInteger(n)&&n>=0?Math.min(n,max):0}
 function ranchReadCare(c){
  let left=ranchInt(c?.left,3),boost=c?.boost===4?4:c?.boost===1?1:0
- return {bond:ranchInt(c?.bond,100),gear:ranchInt(c?.gear,ranchColors.length-1),careAt:ranchInt(c?.careAt,gen),boost,left:boost===4?Math.min(left,1):boost?left:0}
+ return {patAt:ranchInt(c?.patAt,gen),memories:readMemories(c?.memories),bond:ranchInt(c?.bond,100),gear:ranchInt(c?.gear,ranchColors.length-1),careAt:ranchInt(c?.careAt,gen),boost,left:boost===4?Math.min(left,1):boost?left:0}
 }
 function ranchInit(saved){
- let d=ranchData={horses:{},claimed:[]}
+ let d=ranchData={horses:{},claimed:[],yard:saved?.yard??starterYard()}
  for(const key of ['cares','heats','meets','peak','clear','kin','wind','homeWin','surpass','tracks','directions']) d[key]=ranchInt(saved?.[key])
  d.tracks&=7;d.directions&=7
  if(Array.isArray(saved?.claimed))d.claimed=[...new Set(saved.claimed.filter(i=>Number.isInteger(i)&&i>=0&&i<ranchGoals.length))]
@@ -63,6 +63,9 @@ function ranchAfterHeat(){
  if(!row||row[0]!==gen||!row[6])return
  let c=ranchState(pet),d=ranchData
  d.heats++
+ if(!c.memories.some(r=>r[1]===4))rememberHorse(pet,4)
+ if(row[2]===1&&stud[pet].wins===1)rememberHorse(pet,5)
+ if(stud[pet].own&&stud[pet].log.length===8)rememberHorse(pet,6)
  d.directions|=1<<(row[6]-1)
  if(row[2]>0)d.clear=1
  if(row[2]>0||stud[pet].log.length%3===0)c.bond=Math.min(100,c.bond+1)
@@ -148,9 +151,10 @@ function ranchOpen(u=pet||pop[selected].uid,tab=0,msg=''){
  const bio='<div class="rn-bio"><canvas width="340" height="238" id="rnPortrait"></canvas><div><h3 id="rnName"></h3><small>'+stageOf(stud[u])+' · '+(pet===u?'培養中':active?'現役':'已離隊')+'</small><div class="rn-scores">親密 '+c.bond+'　勳章 '+ranchData.claimed.length+'</div></div></div>'
  const nav='<div class="rn-nav">'+['照護','任務'+(badges?' · '+badges:''),'馬鞍'].map((n,j)=>'<button aria-pressed="'+(j===tab)+'" data-rn="tab" data-i="'+j+'">'+n+'</button>').join('')+'</div>'
  let body=[()=>ranchCareTab(u,c,active),ranchQuestTab,()=>ranchGearTab(c)][tab]()
- stablePage('<div id="ranchView" data-u="'+u+'" data-tab="'+tab+'">'+title+bio+nav+(msg?'<div role="status" class="rn-result">'+msg+'</div>':'')+body+'</div>')
+ stablePage('<div id="ranchView" data-u="'+u+'" data-tab="'+tab+'">'+title+bio+'<div class="yardLinks"><button data-yard="'+u+'">3D 牧場 · 佈置與互動</button><button data-memories="'+u+'">相伴日誌</button></div>'+nav+(msg?'<div role="status" class="rn-result">'+msg+'</div>':'')+body+'</div>')
  $('rnName').textContent=full(u)
  portrait('rnPortrait',u)
+ if(tab===0)animatePortrait(u,msg)
 }
 document.addEventListener('click',e=>{
  const open=e.target.closest('[data-ranch-open]')
@@ -170,7 +174,7 @@ document.addEventListener('click',e=>{
  if(act==='care'&&(pet===u||stud[u].lastG)&&c.careAt!==gen){
   c.careAt=gen;c.bond=Math.min(100,c.bond+[24,12,6][j]+3*(league?.levels[1]||0))
   if(j){c.boost=j===1?1:4;c.left=j===1?3:1}
-  d.cares++;d.peak=Math.max(d.peak,c.bond);msg=ranchCare[j][2]
+  d.cares++;d.peak=Math.max(d.peak,c.bond);rememberHorse(u,j);msg=ranchCare[j][2]
  }
  if(act==='claim'||act==='all'){
   let prev=d.claimed.length
