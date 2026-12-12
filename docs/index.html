@@ -7,14 +7,68 @@
 <style>
 *{box-sizing:border-box}body{margin:0;background:#101415;color:#f6f2e8;font:16px/1.7 system-ui,"Microsoft JhengHei",sans-serif}main,header,footer{width:min(90%,1340px);margin:auto}header,footer,.meta{display:flex;align-items:center;justify-content:space-between}header,footer{padding:23px 0;font:13px monospace;letter-spacing:1px}header{border-bottom:1px solid #3a3e3a}a{color:inherit;text-decoration:none}a:hover,button:hover{color:#ffbe77}strong{color:#ffbd71}h1{font-size:clamp(39px,7vw,106px);letter-spacing:-.06em;line-height:1.05;margin:0 0 18px}h1 em{font:italic 1.04em Georgia;color:#ffc17c}section{margin:clamp(40px,7vh,95px) 0 40px}p{color:#b2bcb9;margin:0}section p{letter-spacing:.08em}article{display:grid;grid-template-columns:repeat(3,1fr);gap:2vw}.work{display:flex;flex-direction:column;min-width:0;text-align:left;border-top:1px solid #545952;padding-top:13px}.meta{color:#ead8bb;font:13px monospace;margin-bottom:15px}figure{margin:0;overflow:hidden;background:#19262b;border-radius:5px;aspect-ratio:1.53}img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .4s}a:hover img{transform:scale(1.045)}h2{font-size:clamp(24px,2.4vw,34px);line-height:1.25;margin:21px 0 10px;letter-spacing:-.025em}.work p{font-size:15px;max-width:28em;margin-bottom:20px}.action{font-weight:650;color:#ffc17c;margin-top:auto}.action i{font-style:normal;margin-left:9px}footer{border-top:1px solid #363d3e;margin-top:60px;color:#a0a9a3}dialog{background:#151d21;color:#fff;width:min(96%,1220px);border:1px solid #3c474b;padding:12px;border-radius:9px}dialog::backdrop{background:#030609ed}video{display:block;width:100%;max-height:77vh}dialog div{display:flex;align-items:center;justify-content:space-between;padding-bottom:10px}button{background:#303a3d;border:0;border-radius:5px;color:white;cursor:pointer;padding:9px 16px}a:focus-visible{outline:2px solid #ffbe77;outline-offset:5px}
 @media(max-width:800px){article{grid-template-columns:1fr;gap:38px}figure{aspect-ratio:1.94}section{margin-bottom:30px}header,footer{font-size:11px}section p{font-size:14px}h2{margin-top:14px}.work p{margin-bottom:12px}}
+ .project{display:flex;flex-direction:column;min-width:0}.project .work{flex:1}.tools{display:flex;align-items:flex-start;gap:8px;margin-top:20px;padding-top:15px;border-top:1px solid #343c3b;position:relative}
+.tools details{width:100%;min-width:0}.tools summary{width:fit-content;cursor:pointer;font-size:14px;line-height:36px;color:#dbe3df}.tools button{position:absolute;right:0;top:15px;display:flex;align-items:center;gap:6px;background:#222c2d;color:#e5ece9;font-weight:600;min-height:36px}.tools button:hover{background:#344445}.tools button[data-ok]{color:#98efc0}
+.tools pre{white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.7 ui-monospace,monospace;background:#1a2122;padding:15px;border-radius:6px;color:#f2f4ef;user-select:all;max-height:320px;overflow:auto}
+.tools p{font-size:13px;margin-top:8px}.tools p:empty{display:none}.tools .warning{color:#ffc17c}
+article{align-items:stretch}.project{align-self:stretch}.tools{align-self:start;width:100%}@media(min-width:801px){article{grid-template-rows:auto auto;row-gap:0}.project{display:grid;grid-row:span 2;grid-template-rows:subgrid}}
+@media(min-width:801px) and (max-width:990px){.tools summary{font-size:12px}.tools button{padding:7px 9px}}
+@media(min-width:801px) and (max-height:850px){section{margin:24px 0}h1{font-size:clamp(46px,6vw,78px);margin:0 0 8px}figure{aspect-ratio:1.85}.work p{margin-bottom:12px}.tools{margin-top:12px;padding-top:10px}.tools button{top:10px}}
 </style>
 <header><strong>POIROTW66 / LAB</strong><a href="https://github.com/poirotw66/gpt-6-3-extra">GitHub ↗</a></header>
 <main>
 <section><h1>GPT 6.3 <em>Extra</em></h1><p>作品展示　／　從一部無對白短片，到兩個會自行演化的世界。</p></section>
 <article>
+<div class="project">
 <a class="work" id="film" href="the-last-light.mp4"><div class="meta"><strong>01　3D 動畫</strong>00:30</div><figure><img src="poster.jpg" alt="溫室裡剛醒來的維修機器人"></figure><h2>The Last Light</h2><p>遙遠星球上的廢棄溫室裡，一台小機器人發現了最後一朵花。牠的電量也快耗盡了。</p><div class="action">▶　播放短片</div></a>
+<div class="tools">
+<details><summary>One-shot 原始提示詞</summary><p>重現短片需要能執行程式、渲染 3D 場景與輸出影片的環境。</p><pre tabindex="0">Act as an animation director, cinematographer,
+technical artist and sound designer.
+
+Create a complete original 30-second animated short film
+called "The Last Light".
+
+Story:
+A tiny maintenance robot wakes up in an abandoned
+greenhouse on a distant planet. It discovers the last
+living flower and sacrifices its remaining battery
+to bring sunlight back into the greenhouse.
+
+No dialogue. Tell the story entirely through movement,
+lighting, composition, sound and visual storytelling.
+
+Requirements:
+- Original 3D robot character with articulated limbs.
+- Consistent character and environment throughout.
+- At least six intentionally composed cinematic shots.
+- Expressive body language and physically convincing motion.
+- Volumetric lighting, atmospheric particles and shadows.
+- Original procedural sound effects and musical score.
+- A strong emotional ending.
+
+Use Blender Python or another appropriate 3D pipeline.
+Create actual 3D geometry and animation.
+
+Plan the storyboard internally, build all assets,
+render the animation, review rendered frames and improve
+the result before delivering.
+
+Deliver a playable MP4, source project, and contact sheet.
+Use the best achievable quality within available hardware.</pre></details>
+<button type="button" aria-label="複製 The Last Light 原始提示詞"><svg width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="7" y="7" width="11" height="11" rx="2"/><path d="M13 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h1"/></svg><span aria-live="polite">複製</span></button>
+</div></div>
+<div class="project">
 <a class="work" href="Islefolk.html"><div class="meta"><strong>02　文明模擬</strong>ISLEFOLK</div><figure><img src="demo.jpg" alt="群島上的居民聚落" style="object-position:34% center"></figure><h2>群島紀元</h2><p>讓 100 位 AI 居民在島上從零開始。加快時間，看看第一座聚落會在哪裡出現。</p><div class="action">觀察居民<i>→</i></div></a>
+<div class="tools">
+<details><summary>One-shot 原始提示詞</summary><p>「第 10 個」指當時對話中的文明模擬挑戰。</p><pre tabindex="0">好，就挑戰第 10 個，直接 one-shot 做出來，讓我可以在瀏覽器裡觀察 100 個 AI 居民怎麼從零發展出自己的文明。</pre></details>
+<button type="button" aria-label="複製 群島紀元 原始提示詞"><svg width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="7" y="7" width="11" height="11" rx="2"/><path d="M13 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h1"/></svg><span aria-live="polite">複製</span></button>
+</div></div>
+<div class="project">
 <a class="work" href="StrideLab.html"><div class="meta"><strong>03　演化養成</strong>STRIDE LAB</div><figure><img src="Dusk.png" alt="夕陽下奔向終點的兩匹小馬" style="object-position:32% center"></figure><h2>晨星牧場</h2><p>從蹣跚學步開始，配種、訓練自己的小馬，帶牠挑戰四座 AI 牧場，爭奪世界冠軍。</p><div class="action">進入牧場<i>→</i></div></a>
+<div class="tools">
+<details><summary>One-shot 原始提示詞</summary><p>初版挑戰是讓機器人學走路。小馬外觀、配種、養成與聯賽是後續追加的功能。</p><pre tabindex="0">好，就挑戰自我學習機器人，直接 one-shot 做出來，讓我可以在瀏覽器裡看牠們怎麼從完全不會走路，一代一代演化到學會走路。</pre></details>
+<button type="button" aria-label="複製 晨星牧場 原始提示詞"><svg width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="7" y="7" width="11" height="11" rx="2"/><path d="M13 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h1"/></svg><span aria-live="polite">複製</span></button>
+</div></div>
 </article>
 </main>
 <footer>POIROTW66　/　2026<a href="shots.jpg">短片分鏡一覽 ↗</a></footer>
@@ -24,5 +78,38 @@ const modal=document.querySelector('dialog'),movie=document.querySelector('video
 document.querySelector('#film').onclick=e=>{if(e.ctrlKey||e.metaKey||e.shiftKey||!modal.showModal)return;e.preventDefault();modal.showModal();movie.play().catch(()=>{})}
 modal.querySelector('button').onclick=()=>modal.close()
 modal.onclose=()=>movie.pause()
+for(const tools of document.querySelectorAll('.tools')){
+ const button=tools.querySelector('button'),label=button.querySelector('span'),pre=tools.querySelector('pre')
+ let timer
+ button.onclick=async()=>{
+  clearTimeout(timer)
+  tools.querySelector('.warning')?.remove()
+  let ok=false
+  try{await navigator.clipboard.writeText(pre.textContent);ok=true}
+  catch{
+   const box=document.createElement('textarea')
+   box.value=pre.textContent
+   box.style.cssText='position:fixed;top:0;left:0;opacity:0;font-size:16px'
+   document.body.append(box)
+   box.select()
+   try{ok=document.execCommand('copy')}catch{}
+   box.remove()
+   button.focus({preventScroll:true})
+  }
+  if(!ok){
+   tools.querySelector('details').open=true
+   const note=document.createElement('p')
+   note.className='warning'
+   note.setAttribute('role','alert')
+   note.textContent='瀏覽器未允許複製。請手動複製下方已選取的原文。'
+   pre.before(note)
+   window.getSelection().selectAllChildren(pre)
+   return
+  }
+  button.toggleAttribute('data-ok',true)
+  label.textContent='已複製'
+  timer=setTimeout(()=>{label.textContent='複製';button.removeAttribute('data-ok')},2000)
+ }
+}
 </script>
 </html>
