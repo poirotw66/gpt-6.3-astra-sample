@@ -1,6 +1,6 @@
 # 劍落無聲 · 新增美術提示詞
 
-以下七張素材使用 ImageGen 生成，依遊戲尺寸整理為 WebP 並嵌入 [SilentSword.html](../../docs/SilentSword.html)。除地面外，生成時皆使用透明背景。重新生成時請核對每格的腳底位置與邊界，避免步態跳動或相鄰圖案進入同一格。
+以下八張素材使用 ImageGen 生成，依遊戲尺寸整理為 WebP 並嵌入 [SilentSword.html](../../docs/SilentSword.html)。除地面與招式圖集外，生成時皆使用透明背景。重新生成時請核對每格的腳底位置與邊界，避免步態跳動或相鄰圖案進入同一格。
 
 | 圖集 | 嵌入尺寸 | 排列方式 |
 | --- | --- | --- |
@@ -8,6 +8,7 @@
 | 護法與樓主 | 960 × 320 | 每格 320 × 320，由左至右為斷風、紫蓮、焚血 |
 | 地面 | 各 800 × 800 | 平鋪重複使用 |
 | 場景物件 | 各 768 × 768 | 每格 384 × 384，左上建築、右上樹木、左下燈具、右下花叢 |
+| 招式圖集 | 960 × 384 | 每格 192 × 192，依武學與絕學順序由左至右排列 |
 
 ## 雪嶺女俠
 
@@ -49,4 +50,12 @@ Square transparent 2x2 game environment prop atlas for a premium Chinese wuxia a
 
 ```text
 Square transparent 2x2 game environment prop atlas for a premium Chinese wuxia action RPG, viewed from 40 degrees above, orthographic front view, intricate painterly ink wash cel shading dark contours muted cool greys with warm amber lights. Four fully isolated detailed miniatures, one centered per quadrant with clear transparent space and generous padding. Nighttime moonlit blue and teal palette. TOP LEFT elegant traditional Chinese roofed open lakeside pavilion with dark jade upturned roof, gold finial, thin red pillars and hanging pink lanterns. TOP RIGHT large graceful weeping willow bending over grey rocks, pale jade leaves. BOTTOM LEFT one ornate glowing large pink lotus blossom lamp on a blue stone pedestal. BOTTOM RIGHT dense cluster of large round dark green lotus leaves, pink lotus flowers, buds and reeds growing on small rocks. No ground plane, no people, no text, no borders, no cast shadows, do not overlap or crop.
+```
+
+## 武學與絕學
+
+上排為流雲劍、星羅陣、驚濤掌、落梅針、歸元訣。下排為踏雪行、焚心經、萬劍歸宗、冰魄銀針、金剛伏魔。
+
+```text
+Generate one precise wide 5:2 landscape game skill icon texture atlas, EXACTLY TEN SQUARE ICONS, flush together filling canvas in a strict FIVE columns by TWO rows grid. Equal-sized cells, full bleed edge to edge, no gaps, no frames, no borders. Art for premium Chinese wuxia fantasy action RPG. Dramatic traditional ink brush swirls, beautiful luminous saturated high contrast colors, distinct BIG readable silhouettes, dark near-black teal background in every square. Center ONE iconic bold motif per square with dark margins. No letters, no numbers, no characters, absolutely no typography. Row 1 LEFT TO RIGHT: 1. a SINGLE silver Chinese sword slicing diagonally with a turquoise cloud contrail. 2. a ring of golden flying swords orbiting a bright golden star. 3. a large forward-facing orange glowing upright OPEN PALM with curling ocean waves. 4. a cluster of sharp pink flying needles with a pink plum blossom. 5. luminous green magical lotus flower with a droplet of healing energy. Row 2 LEFT TO RIGHT: 1. one winged pale blue martial artist boot dashing across snow with flowing wind. 2. a fierce bright scarlet flame in the shape of a heart. 3. A fan of many brilliant golden swords exploding upwards out of a sunburst. 4. sharp ice blue crystalline needles in a large snowflake. 5. jade emerald mystical open palm surrounded by a golden sacred mandala. Wide horizontal composition, exactly 5 icons per row.
 ```

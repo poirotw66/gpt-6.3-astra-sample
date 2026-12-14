@@ -22,7 +22,7 @@ async function test() {
     });
     await page.goto(url);
     await page.evaluate(async () => {
-      const sheets = [...walks, ...floors, ...yards, leaderSheet];
+      const sheets = [...walks, ...floors, ...yards, leaderSheet, skillSheet];
       await Promise.all(sheets.map((img) => img.decode()));
       if (new Set(sheets.map((img) => img.src)).size !== sheets.length)
         throw Error("Missing artwork");
@@ -165,6 +165,34 @@ async function test() {
       ),
       [110, 2.3, before - 15, [1, 1, 1], 1, 2, [3, 3, 3]],
     );
+    await page.evaluate(() => {
+      const icons = document.createElement("div");
+      icons.innerHTML =
+        arts.map((_, i) => upgrade(i, 0)).join("") + recipeBook();
+      document.body.append(icons);
+      const positions = Array.from(
+        icons.querySelectorAll(".sigil"),
+        (node) => getComputedStyle(node).backgroundPosition,
+      );
+      icons.remove();
+      if (new Set(positions).size !== 10) throw Error("Missing skill icons");
+      skills = [1, 1, 2, 2, 1, 1, 1];
+      const hud = [];
+      const original = g.drawImage;
+      g.drawImage = function (img, x, y, ...args) {
+        if (img === skillSheet && this === g)
+          hud.push((5 * x) / img.naturalWidth + (10 * y) / img.naturalHeight);
+        return original.call(this, img, x, y, ...args);
+      };
+      draw();
+      options = [0, 1, 2];
+      mode = "pick";
+      pick(0);
+      draw();
+      g.drawImage = original;
+      if (hud.join() !== "0,1,9,8,4,5,6,7,1,9,8,4,5,6")
+        throw Error("Unexpected skill icons before or after fusion");
+    });
     await page.evaluate('localStorage.setItem(recordKey,"invalid")');
     await page.reload();
     assert.deepEqual(await page.evaluate("record.levels"), [0, 0, 0]);
